@@ -8,18 +8,8 @@
 <title>MUSIC OS</title>
 <style>
 *{box-sizing:border-box}
-:root{
-color-scheme:light;
---bg:#f5f7fa;--card:#ffffff;--input:#f8fafc;--text:#182437;
---muted:#718096;--line:#dce3ec;--accent:#315eaa;--soft:#eaf1fc;
---danger:#b84141;--green:#27855a
-}
-html[data-theme="dark"]{
-color-scheme:dark;
---bg:#0c1421;--card:#152031;--input:#101b2b;--text:#eef4ff;
---muted:#a9b8cc;--line:#2b3a50;--accent:#87aeff;--soft:#1e3150;
---danger:#ff9292;--green:#7bd7a5
-}
+:root{color-scheme:light;--bg:#f5f7fa;--card:#ffffff;--input:#f8fafc;--text:#182437;--muted:#718096;--line:#dce3ec;--accent:#315eaa;--soft:#eaf1fc;--danger:#b84141;--green:#27855a}
+html[data-theme="dark"]{color-scheme:dark;--bg:#0c1421;--card:#152031;--input:#101b2b;--text:#eef4ff;--muted:#a9b8cc;--line:#2b3a50;--accent:#87aeff;--soft:#1e3150;--danger:#ff9292;--green:#7bd7a5}
 body{margin:0;background:var(--bg);color:var(--text);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.5}
 main{max-width:600px;margin:auto;padding:24px 16px calc(64px + env(safe-area-inset-bottom))}
 header{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:20px}
@@ -127,20 +117,18 @@ nav button{font-size:10px}
 <div>
 <h1>MUSIC OS</h1>
 <p class="subtitle">Discover. Connect. Rediscover.</p>
-<p class="version">v1.0.2</p>
+<p class="version">v1.0.3</p>
 </div>
 <div class="controls">
 <button id="languageButton" class="pill">EN</button>
 <button id="themeButton" class="pill">ダーク</button>
 </div>
 </header>
-
 <div class="stats">
 <div class="stat"><div id="artistCount" class="number">0</div><div class="stat-label" data-l="artists"></div></div>
 <div class="stat"><div id="laterCount" class="number">0</div><div class="stat-label" data-l="later"></div></div>
 <div class="stat"><div id="favoriteCount" class="number">0</div><div class="stat-label" data-l="favorites"></div></div>
 </div>
-
 <nav id="nav">
 <button data-tab="discover" data-l="discover"></button>
 <button data-tab="map" data-l="map"></button>
@@ -148,7 +136,6 @@ nav button{font-size:10px}
 <button data-tab="history" data-l="history"></button>
 <button data-tab="settings" data-l="settings"></button>
 </nav>
-
 <section id="discoverPage">
 <div class="card">
 <h2 id="formTitle" data-l="discoverTitle"></h2>
@@ -159,14 +146,12 @@ nav button{font-size:10px}
 <input id="artist" required maxlength="250" autocomplete="off" autocapitalize="off" spellcheck="false" data-p="artistPlaceholder">
 <div id="artistSuggestions" class="suggestions"></div>
 </div>
-
 <label for="kind" data-l="type"></label>
 <select id="kind">
 <option value="artist" data-l="artist"></option>
 <option value="track" data-l="track"></option>
 <option value="album" data-l="album"></option>
 </select>
-
 <div id="titleGroup" hidden>
 <label for="title" id="titleLabel"></label>
 <div class="search-wrap">
@@ -174,9 +159,7 @@ nav button{font-size:10px}
 <div id="titleSuggestions" class="suggestions"></div>
 </div>
 </div>
-
 <div id="discoveryLinks" class="links"></div>
-
 <div class="grid2">
 <div>
 <label for="status" data-l="status"></label>
@@ -192,24 +175,18 @@ nav button{font-size:10px}
 <input id="date" type="date" required>
 </div>
 </div>
-
 <button id="saveButton" class="primary full" type="submit" data-l="save"></button>
 <button id="cancelEdit" class="full" type="button" data-l="cancelEdit" hidden></button>
-
 <details id="entryDetails">
 <summary data-l="moreDetails"></summary>
 <label for="parent" data-l="foundThrough"></label>
 <input id="parent" maxlength="250" list="knownArtists" autocomplete="off" data-p="parentPlaceholder">
-
 <label for="album" data-l="album"></label>
 <input id="album" maxlength="250">
-
 <label for="genre" data-l="genre"></label>
 <input id="genre" maxlength="250">
-
 <label for="tags" data-l="tags"></label>
 <input id="tags" maxlength="500" data-p="tagPlaceholder">
-
 <label for="rating" data-l="rating"></label>
 <select id="rating">
 <option value="0" data-l="unrated"></option>
@@ -219,26 +196,21 @@ nav button{font-size:10px}
 <option value="4">★★★★</option>
 <option value="5">★★★★★</option>
 </select>
-
 <label for="source" data-l="source"></label>
 <input id="source" maxlength="250" data-p="sourcePlaceholder">
-
 <label for="url" data-l="link"></label>
 <input id="url" type="url" maxlength="2000" placeholder="https://">
-
 <label for="notes" data-l="notes"></label>
 <textarea id="notes" maxlength="20000" data-p="notePlaceholder"></textarea>
 </details>
 </form>
 <datalist id="knownArtists"></datalist>
 </div>
-
 <div class="card">
 <h2 data-l="resume"></h2>
 <div id="resumeList"></div>
 <button id="openLater" class="full" data-l="allLater"></button>
 </div>
-
 <div class="card">
 <h2 data-l="batchAdd"></h2>
 <p class="muted" data-l="batchHint"></p>
@@ -249,7 +221,6 @@ nav button{font-size:10px}
 <button id="batchButton" class="primary full" data-l="addCandidates"></button>
 </div>
 </section>
-
 <section id="mapPage" hidden>
 <div class="card">
 <h2 data-l="mapTitle"></h2>
@@ -264,7 +235,6 @@ nav button{font-size:10px}
 <div id="connectionList"></div>
 </div>
 </section>
-
 <section id="libraryPage" hidden>
 <div class="card">
 <h2 data-l="libraryTitle"></h2>
@@ -293,7 +263,6 @@ nav button{font-size:10px}
 <div id="journalList"></div>
 </div>
 </section>
-
 <section id="historyPage" hidden>
 <div class="card">
 <h2 data-l="historyTitle"></h2>
@@ -332,7 +301,6 @@ nav button{font-size:10px}
 <div class="notice" data-l="syncNotice"></div>
 </div>
 </section>
-
 <section id="settingsPage" hidden>
 <div class="card">
 <h2 data-l="backup"></h2>
@@ -360,15 +328,14 @@ nav button{font-size:10px}
 </div>
 </div>
 </section>
-
 <div id="toast" role="status" aria-live="polite" hidden></div>
 </main>
-
 <script>
 "use strict";
 
-const VERSION="1.0.2";
+const VERSION="1.0.3";
 const STORAGE_KEY="music_os_v1";
+const SEARCH_API="https://music-os-api.mmsally331-6e8.workers.dev/";
 const $=id=>document.getElementById(id);
 
 const dictionary={
@@ -446,7 +413,7 @@ dataManagement:["データ管理","Data management"],
 clearApple:["Apple Musicの履歴を削除","Clear Apple Music history"],
 clearSpotify:["Spotifyの履歴を削除","Clear Spotify history"],
 privacy:["プライバシー","Privacy"],
-privacyHint:["保存した音楽情報・履歴は端末内に保存されます。検索時のみ入力した検索語がAppleまたはMusicBrainzの検索APIに送信されます。バックアップの管理は利用者自身で行ってください。","Saved music and listening history remain in this browser. Search terms are sent to Apple or MusicBrainz when suggestions are requested. Keep your own backups."],
+privacyHint:["保存した音楽情報・履歴は端末内に保存されます。検索語はCloudflare Workersを経由してAppleまたはMusicBrainzの検索APIに送信され、検索結果が一時的にキャッシュされます。バックアップの管理は利用者自身で行ってください。","Saved music and listening history remain in this browser. Search terms are sent through Cloudflare Workers to Apple or MusicBrainz, and search results are temporarily cached. Keep your own backups."],
 about:["MUSIC OSについて","About MUSIC OS"],
 aboutHint:["音楽を発見し、つなげ、再発見するためのワークスペース。","A workspace to discover, connect and rediscover music."],
 empty:["まだ記録がありません。","Nothing recorded yet."],
@@ -499,75 +466,57 @@ function t(key){
 const v=dictionary[key];
 return v?v[state.lang==="en"?1:0]:key;
 }
-
 function clean(value,max=20000){
 return String(value??"").trim().slice(0,max);
 }
-
 function normalize(value){
-return String(value??"").normalize("NFKC").toLocaleLowerCase()
-.replace(/[\u30a1-\u30f6]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60))
-.replace(/\s+/g," ").trim();
+return String(value??"").normalize("NFKC").toLocaleLowerCase().replace(/[\u30a1-\u30f6]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60)).replace(/\s+/g," ").trim();
 }
-
 function esc(value){
-return String(value??"").replace(/[&<>"']/g,c=>({
-"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-})[c]);
+return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
 }
-
 function safeUrl(value){
 try{
 const u=new URL(value);
 return ["https:","http:"].includes(u.protocol)?u.href:"";
 }catch{return ""}
 }
-
 function dateLocal(d=new Date()){
 return [d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-");
 }
-
 function validDay(value){
 if(!/^\d{4}-\d{2}-\d{2}$/.test(value))return false;
 const d=new Date(value+"T12:00:00");
 return !Number.isNaN(d.getTime())&&dateLocal(d)===value;
 }
-
 function uid(){
 if(globalThis.crypto?.randomUUID)return crypto.randomUUID();
 return Date.now().toString(36)+"-"+Math.random().toString(36).slice(2);
 }
-
 function number(value){
 return Number(value||0).toLocaleString(state.lang==="ja"?"ja-JP":"en-US");
 }
-
 function formatDate(value){
 if(!value)return "";
 const d=new Date(validDay(value)?value+"T12:00:00":value);
 if(Number.isNaN(d.getTime()))return value;
 return d.toLocaleDateString(state.lang==="ja"?"ja-JP":"en-US",{year:"numeric",month:"short",day:"numeric"});
 }
-
 function formatTime(value){
 if(validDay(value))return formatDate(value);
 const d=new Date(value);
 if(Number.isNaN(d.getTime()))return value;
 return d.toLocaleString(state.lang==="ja"?"ja-JP":"en-US",{year:"numeric",month:"short",day:"numeric",hour:"2-digit",minute:"2-digit"});
 }
-
 function itemLabel(n){
 return state.lang==="ja"?`${number(n)}件`:`${number(n)} ${n===1?"item":"items"}`;
 }
-
 function playLabel(n){
 return state.lang==="ja"?`${number(n)}回`:`${number(n)} ${n===1?"play":"plays"}`;
 }
-
 function defaultState(){
 return {schema:1,lang:"ja",theme:"light",entries:[],history:[],importModes:{apple:"",spotify:""}};
 }
-
 function sanitizeEntry(item){
 if(!item||typeof item!=="object")return null;
 const artist=clean(item.artist,250);
@@ -576,8 +525,8 @@ const kind=["artist","track","album"].includes(item.kind)?item.kind:"artist";
 const title=kind==="artist"?"":clean(item.title,250);
 if(kind!=="artist"&&!title)return null;
 return {
-id:clean(item.id,100)||uid(),kind,artist,
-artistId:clean(item.artistId,100),title,
+id:clean(item.id,100)||uid(),
+kind,artist,artistId:clean(item.artistId,100),title,
 album:clean(item.album,250),
 status:["later","listened","liked","loved"].includes(item.status)?item.status:"later",
 date:validDay(item.date)?item.date:dateLocal(),
@@ -592,7 +541,6 @@ createdAt:clean(item.createdAt,100)||new Date().toISOString(),
 updatedAt:clean(item.updatedAt,100)||new Date().toISOString()
 };
 }
-
 function sanitizeHistory(item){
 if(!item||typeof item!=="object")return null;
 const provider=item.provider;
@@ -607,11 +555,9 @@ const rawMs=Number(item.ms);
 const ms=item.ms===null||item.ms===undefined||item.ms===""||!Number.isFinite(rawMs)||rawMs<0?null:rawMs;
 return {provider,artist,title,album:clean(item.album,500),time,ms,count,mode:clean(item.mode,50)};
 }
-
 function historyKey(item){
 return JSON.stringify([item.provider,normalize(item.artist),normalize(item.title),item.time,item.ms,item.count]);
 }
-
 function sanitizeState(raw){
 if(!raw||raw.schema!==1||!Array.isArray(raw.entries)||!Array.isArray(raw.history))throw new Error("Invalid data");
 const result=defaultState();
@@ -663,7 +609,6 @@ $("toast").hidden=false;
 clearTimeout(toastTimer);
 toastTimer=setTimeout(()=>$("toast").hidden=true,3500);
 }
-
 function commit(next,restore=false){
 if(storageBlocked&&!restore){alert(t("loadError"));return false}
 try{
@@ -673,7 +618,6 @@ storageBlocked=false;
 return true;
 }catch{alert(t("storageError"));return false}
 }
-
 function applyLanguage(){
 document.documentElement.lang=state.lang;
 document.querySelectorAll("[data-l]").forEach(el=>el.textContent=t(el.dataset.l));
@@ -683,12 +627,10 @@ $("themeButton").textContent=state.theme==="light"?t("dark"):t("light");
 $("formTitle").textContent=editingId?t("editing"):t("discoverTitle");
 updateKind();
 }
-
 function applyTheme(){
 document.documentElement.dataset.theme=state.theme;
 document.querySelector('meta[name="theme-color"]').content=state.theme==="dark"?"#0c1421":"#f5f7fa";
 }
-
 function setTab(tab){
 const tabs=["discover","map","library","history","settings"];
 if(!tabs.includes(tab))return;
@@ -704,7 +646,6 @@ if(tab==="library")renderLibrary();
 if(tab==="history")renderHistory();
 if(tab==="settings")renderSettings();
 }
-
 function getArtistNames(){
 const names=new Map();
 for(const e of state.entries){
@@ -714,14 +655,12 @@ if(name&&!names.has(normalize(name)))names.set(normalize(name),name);
 }
 return [...names.values()].sort((a,b)=>a.localeCompare(b,state.lang));
 }
-
 function renderStats(){
 $("artistCount").textContent=number(getArtistNames().length);
 $("laterCount").textContent=number(state.entries.filter(x=>x.status==="later").length);
 $("favoriteCount").textContent=number(state.entries.filter(x=>["liked","loved"].includes(x.status)).length);
 $("knownArtists").innerHTML=getArtistNames().map(name=>`<option value="${esc(name)}"></option>`).join("");
 }
-
 function searchLinks(artist,title="",url=""){
 const q=[artist,title].filter(Boolean).join(" ").trim();
 if(!q)return "";
@@ -734,11 +673,9 @@ const destinations=[
 if(safeUrl(url))destinations.unshift([state.lang==="ja"?"保存したリンク":"Saved link",safeUrl(url)]);
 return destinations.map(([label,href])=>`<a class="link" href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(label)}</a>`).join("");
 }
-
 function updateDiscoveryLinks(){
 $("discoveryLinks").innerHTML=searchLinks($("artist").value,$("kind").value==="artist"?"":$("title").value);
 }
-
 function updateKind(){
 const kind=$("kind").value;
 $("titleGroup").hidden=kind==="artist";
@@ -746,9 +683,7 @@ $("title").required=kind!=="artist";
 $("titleLabel").textContent=t(kind==="album"?"album":"track");
 updateDiscoveryLinks();
 }
-
 function entryTitle(e){return e.kind==="artist"?e.artist:e.title}
-
 function sameEntry(a,b){
 if(a.kind!==b.kind)return false;
 if(normalize(a.artist)!==normalize(b.artist))return false;
@@ -760,7 +695,6 @@ if(aMB===bMB)return false;
 }
 return true;
 }
-
 function resetForm(){
 editingId=null;
 selectedArtistId="";
@@ -773,7 +707,6 @@ invalidateSuggestions("artist");
 invalidateSuggestions("title");
 updateKind();
 }
-
 function saveEntry(event){
 event.preventDefault();
 const old=state.entries.find(x=>x.id===editingId);
@@ -802,7 +735,6 @@ toast(t("saved"));
 if(wasEditing)setTab("library");
 }
 }
-
 function editEntry(id){
 const e=state.entries.find(x=>x.id===id);
 if(!e)return;
@@ -819,7 +751,6 @@ updateKind();
 setTab("discover");
 window.scrollTo({top:0,behavior:"smooth"});
 }
-
 function deleteEntry(id){
 if(!confirm(t("confirmDelete")))return;
 const entries=state.entries.filter(x=>x.id!==id);
@@ -829,12 +760,10 @@ renderAll();
 toast(t("deleted"));
 }
 }
-
 function markListened(id){
 const entries=state.entries.map(e=>e.id===id?{...e,status:"listened",updatedAt:new Date().toISOString()}:e);
 if(commit({...state,entries})){renderAll();toast(t("saved"))}
 }
-
 function addBatch(){
 const lines=$("batchText").value.split(/\r?\n/);
 const parent=clean($("batchParent").value,250);
@@ -861,24 +790,14 @@ toast(`${number(added)} ${t("added")} / ${number(skipped)} ${t("skipped")}`);
 }
 }
 
-/* Search */
+/* Search: Cloudflare Workers */
 
-const SEARCH_DELAY=800;
-const APPLE_LIMIT=10;
+const SEARCH_DELAY=900;
 const suggestionTimers={};
 const suggestionRequests={artist:0,title:0};
 const suggestionControllers={artist:null,title:null};
 const suggestionCache=new Map();
 const resultPool=new Map();
-
-let appleRequestTimes=[];
-let appleBlockedUntil=0;
-let appleTransport="fetch";
-let appleTransportExpires=0;
-let callbackCounter=0;
-let mbNextRequest=0;
-let mbBlockedUntil=0;
-let mbQueue=Promise.resolve();
 
 function matches(name,value){
 const n=normalize(name),q=normalize(value);
@@ -893,7 +812,6 @@ if(words[i++].startsWith(part))return true;
 return false;
 });
 }
-
 function relevance(name,query){
 const a=normalize(name),q=normalize(query);
 if(a===q)return 0;
@@ -902,13 +820,10 @@ if(a.includes(q))return 2;
 if(matches(name,query))return 3;
 return 4;
 }
-
 function abortError(){return new DOMException("Aborted","AbortError")}
-
 function checkAbort(signal){
 if(signal?.aborted)throw abortError();
 }
-
 function cancelSuggestionRequest(field){
 clearTimeout(suggestionTimers[field]);
 suggestionRequests[field]++;
@@ -917,16 +832,13 @@ suggestionControllers[field].abort();
 suggestionControllers[field]=null;
 }
 }
-
 function invalidateSuggestions(field){
 cancelSuggestionRequest(field);
 $(field+"Suggestions").replaceChildren();
 }
-
 function catalogContext(field,kind,artist){
 return field==="artist"?"artist":kind+"|"+normalize(artist);
 }
-
 function uniqueResults(items){
 const result=[];
 for(const item of items){
@@ -941,7 +853,6 @@ if(!same)result.push(item);
 }
 return result;
 }
-
 function rankResults(items,value){
 return uniqueResults(items).sort((a,b)=>{
 const diff=relevance(a.name,value)-relevance(b.name,value);
@@ -950,7 +861,6 @@ const score=x=>x.local?0:x.provider==="Apple Music"?1:2;
 return score(a)-score(b);
 });
 }
-
 function localSuggestions(field,query){
 const results=[];
 for(const e of state.entries){
@@ -964,23 +874,18 @@ name,artist:e.artist,artistId:e.artistId,album:e.album,genre:e.genre,url:e.url,l
 }
 return rankResults(results,query).slice(0,5);
 }
-
 function rememberResults(context,items){
 const previous=resultPool.get(context)||[];
-const next=uniqueResults([...items,...previous]).slice(0,300);
-resultPool.set(context,next);
+resultPool.set(context,uniqueResults([...items,...previous]).slice(0,300));
 if(resultPool.size>30)resultPool.delete(resultPool.keys().next().value);
 }
-
 function rememberedResults(context,value){
 return rankResults((resultPool.get(context)||[]).filter(x=>matches(x.name,value)),value);
 }
-
 function cacheSet(key,items){
 if(suggestionCache.size>=200)suggestionCache.delete(suggestionCache.keys().next().value);
 suggestionCache.set(key,{items,expires:Date.now()+30*60*1000});
 }
-
 function cacheGet(key){
 const cached=suggestionCache.get(key);
 if(!cached)return null;
@@ -991,302 +896,84 @@ return null;
 return cached.items;
 }
 
-async function fetchJSON(url,signal,timeout=4500){
+async function workerSearch(field,value,kind,artist,signal){
 checkAbort(signal);
+const url=new URL(SEARCH_API);
+url.searchParams.set("q",value);
+url.searchParams.set("kind",field==="artist"?"artist":kind);
+if(field==="title"&&artist)url.searchParams.set("artist",artist);
+
 const controller=new AbortController();
 const onAbort=()=>controller.abort();
 signal?.addEventListener("abort",onAbort,{once:true});
-const timer=setTimeout(()=>controller.abort(),timeout);
+const timer=setTimeout(()=>controller.abort(),25000);
+
 try{
-const response=await fetch(url,{
-method:"GET",mode:"cors",credentials:"omit",signal:controller.signal
+checkAbort(signal);
+
+const response=await fetch(url.href,{
+method:"GET",
+mode:"cors",
+credentials:"omit",
+signal:controller.signal
 });
+
+const data=await response.json();
+checkAbort(signal);
+
 if(!response.ok){
-const error=new Error("HTTP "+response.status);
-error.status=response.status;
-error.retryAfter=response.headers.get("Retry-After");
+const message=JSON.stringify(data.errors||{});
+const error=new Error(
+response.status===429||/429|rate limit/i.test(message)
+?"limit":"network"
+);
 throw error;
 }
-return JSON.parse(await response.text());
+
+if(!Array.isArray(data.results))throw new Error("network");
+
+const items=data.results.map(r=>({
+name:clean(r.name,250),
+artist:clean(r.artist,250),
+artistId:clean(r.artistId,100),
+album:clean(r.album,250),
+genre:clean(r.genre,250),
+detail:clean(r.detail,500),
+url:safeUrl(r.url),
+provider:r.provider==="MusicBrainz"?"MusicBrainz":"Apple Music",
+local:false
+})).filter(r=>r.name&&r.artist);
+
+return {
+items,
+partial:Boolean(data.partial)||(!items.length&&Object.keys(data.errors||{}).length>0)
+};
+
 }finally{
 clearTimeout(timer);
 signal?.removeEventListener("abort",onAbort);
 }
 }
 
-function fetchAppleJSONP(params,signal){
-checkAbort(signal);
-return new Promise((resolve,reject)=>{
-const callback="musicOS_"+Date.now()+"_"+(++callbackCounter);
-const script=document.createElement("script");
-let finished=false,timer;
-
-function finish(error,data){
-if(finished)return;
-finished=true;
-clearTimeout(timer);
-signal?.removeEventListener("abort",onAbort);
-script.remove();
-if(error){
-window[callback]=()=>{};
-setTimeout(()=>delete window[callback],60000);
-reject(error);
-}else{
-delete window[callback];
-resolve(data);
-}
-}
-
-const onAbort=()=>finish(abortError());
-
-window[callback]=data=>finish(null,data);
-const search=new URLSearchParams(params);
-search.set("callback",callback);
-script.async=true;
-script.src="https://itunes.apple.com/search?"+search.toString();
-script.onerror=()=>finish(new Error("JSONP network error"));
-script.onload=()=>{
-if(!finished)finish(new Error("JSONP callback missing"));
-};
-signal?.addEventListener("abort",onAbort,{once:true});
-timer=setTimeout(()=>finish(new Error("JSONP timeout")),6500);
-if(signal?.aborted){onAbort();return}
-document.head.appendChild(script);
-});
-}
-
-function reserveAppleRequest(){
-const now=Date.now();
-appleRequestTimes=appleRequestTimes.filter(time=>now-time<60000);
-if(now<appleBlockedUntil||appleRequestTimes.length>=APPLE_LIMIT)throw new Error("limit");
-appleRequestTimes.push(now);
-}
-
-function appleBackoff(error){
-if(error.status===429||error.status===503){
-const retry=Number(error.retryAfter);
-appleBlockedUntil=Date.now()+(Number.isFinite(retry)&&retry>0?Math.max(15000,retry*1000):60000);
-return true;
-}
-return false;
-}
-
-async function appleSearch(query,entity,signal,artistTerm=false){
-checkAbort(signal);
-
-const params=new URLSearchParams({
-term:query,country:"JP",media:"music",entity,limit:"25",lang:"en_us"
-});
-
-if(entity==="musicArtist"||artistTerm)params.set("attribute","artistTerm");
-
-if(Date.now()>appleTransportExpires)appleTransport="fetch";
-const preferred=appleTransport;
-const methods=preferred==="jsonp"?["jsonp","fetch"]:["fetch","jsonp"];
-let lastError;
-
-for(const method of methods){
-checkAbort(signal);
-reserveAppleRequest();
-try{
-const data=method==="jsonp"?
-await fetchAppleJSONP(params,signal):
-await fetchJSON("https://itunes.apple.com/search?"+params.toString(),signal);
-
-checkAbort(signal);
-if(!Array.isArray(data?.results))throw new Error("Invalid Apple response");
-
-appleTransport=method;
-appleTransportExpires=Date.now()+10*60*1000;
-return data.results;
-
-}catch(error){
-checkAbort(signal);
-lastError=error;
-if(appleBackoff(error))throw error;
-}
-}
-throw lastError||new Error("Apple unavailable");
-}
-
-function luceneQuote(value){
-return '"'+String(value).replace(/\\/g,"\\\\").replace(/"/g,'\\"')+'"';
-}
-
-function luceneTerm(value){
-return String(value).replace(/([+\-!(){}\[\]^"~*?:\\\/&|])/g,"\\$1");
-}
-
-function mbQueryPart(field,value){
-const q=String(value).trim();
-if(!q)return "";
-return "("+field+":"+luceneQuote(q)+" OR ("+
-q.split(/\s+/).map(part=>field+":"+luceneTerm(part)+"*").join(" AND ")+"))";
-}
-
-function queueMusicBrainz(url,signal){
-const job=mbQueue.then(async()=>{
-checkAbort(signal);
-if(Date.now()<mbBlockedUntil)throw new Error("limit");
-const wait=Math.max(0,mbNextRequest-Date.now());
-if(wait)await new Promise(resolve=>setTimeout(resolve,wait));
-checkAbort(signal);
-mbNextRequest=Date.now()+1200;
-try{
-const data=await fetchJSON(url,signal,7000);
-if(data?.error)throw new Error(data.error);
-return data;
-}catch(error){
-checkAbort(signal);
-if([429,503].includes(error.status)||/busy/i.test(error.message)){
-mbBlockedUntil=Date.now()+60000;
-}
-throw error;
-}
-});
-mbQueue=job.catch(()=>{});
-return job;
-}
-
-async function musicBrainzSearch(field,value,kind,artist,signal){
-let entity,query;
-if(field==="artist"){
-entity="artist";
-query=mbQueryPart("artist",value);
-}else if(kind==="album"){
-entity="release-group";
-query=mbQueryPart("releasegroup",value);
-if(artist)query+=" AND artist:"+luceneQuote(artist);
-}else{
-entity="recording";
-query=mbQueryPart("recording",value);
-if(artist)query+=" AND artist:"+luceneQuote(artist);
-}
-const params=new URLSearchParams({query,fmt:"json",limit:"20"});
-const data=await queueMusicBrainz("https://musicbrainz.org/ws/2/"+entity+"/?"+params.toString(),signal);
-if(field==="artist"){
-if(!Array.isArray(data?.artists))throw new Error("Invalid MusicBrainz response");
-return data.artists.map(a=>({
-name:a.name,artist:a.name,artistId:a.id?"mb:"+a.id:"",
-album:"",genre:a.tags?.[0]?.name||"",
-detail:[a.disambiguation,a.country,a.type].filter(Boolean).join(" · "),
-url:a.id?"https://musicbrainz.org/artist/"+a.id:"",
-provider:"MusicBrainz",local:false
-})).filter(x=>x.name);
-}
-const rows=kind==="album"?data?.["release-groups"]:data?.recordings;
-if(!Array.isArray(rows))throw new Error("Invalid MusicBrainz response");
-return rows.map(r=>{
-const credits=r["artist-credit"]||[];
-const artistName=credits.map(c=>(c.name||c.artist?.name||"")+(c.joinphrase||"")).join("").trim();
-const id=credits[0]?.artist?.id;
-return {
-name:r.title,artist:artistName||artist,artistId:id?"mb:"+id:"",
-album:kind==="album"?r.title:(r.releases?.[0]?.title||""),
-genre:r.tags?.[0]?.name||"",
-detail:[r.disambiguation,r["first-release-date"]].filter(Boolean).join(" · "),
-url:r.id?"https://musicbrainz.org/"+entity+"/"+r.id:"",
-provider:"MusicBrainz",local:false
-};
-}).filter(x=>x.name&&x.artist);
-}
-
-function convertAppleResults(rows,field,kind){
-return rows.map(r=>({
-name:field==="artist"?r.artistName:kind==="album"?r.collectionName:r.trackName,
-artist:r.artistName,
-artistId:String(r.artistId||""),
-album:field==="artist"?"":r.collectionName||"",
-genre:r.primaryGenreName||"",
-url:field==="artist"?
-(r.artistLinkUrl||r.artistViewUrl||(r.artistId?"https://music.apple.com/jp/artist/"+r.artistId:"")):
-kind==="album"?r.collectionViewUrl:r.trackViewUrl,
-provider:"Apple Music",
-local:false
-})).filter(x=>x.name&&x.artist);
-}
-
 async function searchCatalog(field,value,kind,artist,signal,force=false){
 const context=catalogContext(field,kind,artist);
 const key=context+"|"+normalize(value);
+const retained=rememberedResults(context,value);
 
 if(!force){
 const cached=cacheGet(key);
-if(cached!==null)return {items:cached,partial:false};
+if(cached!==null)return {items:rankResults([...cached,...retained],value),partial:false};
 }
 
-const retained=rememberedResults(context,value);
-let appleResults=[],mbResults=[];
-let appleSucceeded=false,mbSucceeded=false;
-let limited=false;
-
-const entity=field==="artist"?"musicArtist":kind==="album"?"album":"song";
-const query=field==="artist"?value:[artist,value].filter(Boolean).join(" ");
-
-try{
-const rows=await appleSearch(query,entity,signal);
+const response=await workerSearch(field,value,kind,artist,signal);
 checkAbort(signal);
-appleSucceeded=true;
-appleResults=convertAppleResults(rows,field,kind);
-if(field==="artist")appleResults=appleResults.filter(x=>matches(x.name,value));
-}catch(error){
-checkAbort(signal);
-if(error.message==="limit"||error.status===429)limited=true;
-}
 
-const hasExact=appleResults.some(x=>normalize(x.name)===normalize(value));
+const items=rankResults([...response.items,...retained],value);
 
-if(field==="artist"&&appleSucceeded&&!hasExact&&appleResults.length<3&&!limited){
-try{
-const rows=await appleSearch(value,"song",signal,true);
-checkAbort(signal);
-const extra=convertAppleResults(rows,"artist","artist").filter(x=>matches(x.name,value));
-appleResults=rankResults([...appleResults,...extra],value);
-}catch(error){
-checkAbort(signal);
-if(error.message==="limit"||error.status===429)limited=true;
-}
-}
+if(response.items.length)rememberResults(context,response.items);
+if(!response.partial)cacheSet(key,items);
 
-if(appleResults.length){
-rememberResults(context,appleResults);
-const items=rankResults([...appleResults,...retained],value);
-cacheSet(key,items);
-return {items,partial:false};
-}
-
-if(retained.some(x=>normalize(x.name)===normalize(value))&&!force){
-return {items:retained,partial:!appleSucceeded};
-}
-
-try{
-mbResults=await musicBrainzSearch(field,value,kind,artist,signal);
-checkAbort(signal);
-mbSucceeded=true;
-if(field==="artist")mbResults=mbResults.filter(x=>matches(x.name,value));
-}catch(error){
-checkAbort(signal);
-if(error.message==="limit"||error.status===429)limited=true;
-}
-
-const items=rankResults([...mbResults,...retained],value);
-
-if(items.length){
-rememberResults(context,items);
-if(mbResults.length)cacheSet(key,items);
-return {items,partial:!appleSucceeded&&!mbSucceeded};
-}
-
-if(appleSucceeded&&mbSucceeded){
-cacheSet(key,[]);
-return {items:[],partial:false};
-}
-
-if(appleSucceeded||mbSucceeded){
-return {items:[],partial:true};
-}
-
-throw new Error(limited?"limit":"network");
+return {items,partial:response.partial};
 }
 
 function renderSuggestions(field,results,message="",retry=false){
@@ -1300,8 +987,8 @@ button.className="suggestion";
 
 const strong=document.createElement("strong");
 strong.textContent=result.name;
-const small=document.createElement("small");
 
+const small=document.createElement("small");
 const source=result.local?t("localResult"):result.provider==="MusicBrainz"?t("musicBrainzResult"):t("catalogResult");
 
 small.textContent=[
@@ -1362,7 +1049,6 @@ updateDiscoveryLinks();
 
 function scheduleSuggestion(field,force=false){
 cancelSuggestionRequest(field);
-
 const request=suggestionRequests[field];
 const value=$(field).value.trim();
 
@@ -1374,13 +1060,17 @@ return;
 const kind=$("kind").value;
 const artist=$("artist").value.trim();
 const context=catalogContext(field,kind,artist);
-
 const local=localSuggestions(field,value);
 const retained=rememberedResults(context,value);
 const immediate=rankResults([...local,...retained],value);
 
 if(Array.from(value).length<2){
 renderSuggestions(field,immediate);
+return;
+}
+
+if(value.length>150){
+renderSuggestions(field,immediate,t("noSuggestions"));
 return;
 }
 
@@ -1414,14 +1104,18 @@ renderSuggestions(field,combined,combined.length?t("partialResults"):t("apiError
 }else{
 renderSuggestions(field,combined,combined.length?"":t("noSuggestions"));
 }
+
 }catch(error){
 if(request!==suggestionRequests[field]||controller.signal.aborted)return;
+
 const combined=rankResults([...immediate,...rememberedResults(context,value)],value);
 renderSuggestions(field,combined,
 combined.length?t("partialResults"):error.message==="limit"?t("apiLimit"):t("apiError"),true);
+
 }finally{
 if(suggestionControllers[field]===controller)suggestionControllers[field]=null;
 }
+
 },force?0:SEARCH_DELAY);
 }
 
@@ -1457,7 +1151,6 @@ ${e.notes?`<p>${esc(e.notes)}</p>`:""}
 ${e.status==="later"?`<button class="full small-button" data-listened="${esc(e.id)}">${esc(t("markListened"))}</button>`:""}
 </article>`;
 }
-
 function renderResume(){
 const entries=state.entries.filter(e=>e.status==="later").sort((a,b)=>b.createdAt.localeCompare(a.createdAt)).slice(0,5);
 $("resumeList").innerHTML=entries.length?entries.map(e=>`
@@ -1473,7 +1166,6 @@ ${e.parent?`<div class="muted">${esc(e.parent)} → ${esc(e.artist)}</div>`:""}
 <div class="links">${searchLinks(e.artist,e.title,e.url)}</div>
 </div>`).join(""):`<div class="empty">${esc(t("noLater"))}</div>`;
 }
-
 function renderLibrary(){
 const query=normalize($("librarySearch").value);
 const filter=$("libraryFilter").value;
@@ -1509,13 +1201,11 @@ $("journalList").innerHTML=notes.length?notes.map(e=>`
 
 function mapData(){
 const nodes=new Map(),edges=new Map();
-
 function addNode(name){
 const key=normalize(name);
 if(!nodes.has(key))nodes.set(key,{key,name});
 return key;
 }
-
 for(const e of state.entries){
 const child=addNode(e.artist);
 if(e.parent){
@@ -1599,7 +1289,6 @@ roots.forEach(visit);
 keys.forEach(visit);
 
 const layers=new Map();
-
 for(const key of keys){
 const depth=depths.get(key)||0;
 if(!layers.has(depth))layers.set(depth,[]);
@@ -1654,7 +1343,6 @@ $("connectionList").innerHTML=displayedConnections.length?displayedConnections.m
 <button class="small-button" data-artist="${esc(nodes.get(e.to).name)}">${esc(nodes.get(e.to).name)}</button>
 </div>`).join(""):`<div class="empty">${esc(t("empty"))}</div>`;
 }
-
 function openArtist(name){
 $("librarySearch").value=name;
 $("libraryFilter").value="all";
@@ -1690,11 +1378,9 @@ if(row.some(v=>v.trim()))rows.push(row);
 }
 return rows;
 }
-
 function headerKey(value){
 return String(value??"").toLowerCase().replace(/[^a-z0-9]/g,"");
 }
-
 function getColumn(object,...names){
 for(const name of names){
 const key=headerKey(name);
@@ -1702,7 +1388,6 @@ if(object[key]!==undefined&&String(object[key]).trim()!=="")return String(object
 }
 return "";
 }
-
 function parseHistoryDate(value,utc=false){
 let s=clean(value,100);
 if(/^\d{8}$/.test(s))s=s.slice(0,4)+"-"+s.slice(4,6)+"-"+s.slice(6,8);
@@ -1714,7 +1399,6 @@ if(utc)s+="Z";
 const d=new Date(s);
 return Number.isNaN(d.getTime())?"":d.toISOString();
 }
-
 function parseSpotify(text){
 const json=JSON.parse(text);
 if(!Array.isArray(json))throw new Error("Invalid Spotify JSON");
@@ -1742,7 +1426,6 @@ else skipped++;
 }
 return {provider:"spotify",mode,items,skipped};
 }
-
 function parseApple(text){
 const rows=parseCSV(text);
 if(rows.length<2)throw new Error("Empty CSV");
@@ -1788,19 +1471,16 @@ ms=Number(getColumn(object,"Play Duration Milliseconds","Play Duration MS","Mill
 if(!Number.isFinite(ms)||ms<30000){skipped++;continue}
 time=parseHistoryDate(getColumn(object,"Event End Timestamp","Event Start Timestamp","Date Played","Timestamp","Play Date"),true);
 }
-
 const item=sanitizeHistory({provider:"apple",artist,title,album,time,ms,count,mode});
 if(item)items.push(item);
 else skipped++;
 }
 return {provider:"apple",mode,items,skipped};
 }
-
 async function importFiles(files,provider){
 if(busy||!files.length)return;
 busy=true;
 toast(t("importing"));
-
 const nextHistory=[...state.history];
 const keys=new Set(nextHistory.map(historyKey));
 const modes={...state.importModes};
@@ -1836,7 +1516,6 @@ const message=state.lang==="ja"?
 `Import ${number(added)} listening records?\nSkipped: ${number(skipped)}`;
 
 if(!confirm(message))return;
-
 if(commit({...state,history:nextHistory,importModes:modes})){
 renderAll();
 toast(`${number(added)} ${t("added")} / ${number(skipped)} ${t("skipped")}`);
@@ -1844,7 +1523,6 @@ toast(`${number(added)} ${t("added")} / ${number(skipped)} ${t("skipped")}`);
 }catch{alert(t("importError"))}
 finally{busy=false}
 }
-
 function rankList(items,keyFunction){
 const counts=new Map();
 for(const item of items){
@@ -1854,12 +1532,10 @@ counts.get(key).count+=item.count;
 }
 return [...counts.values()].sort((a,b)=>b.count-a.count).slice(0,10);
 }
-
 function rankHtml(items){
 return items.length?items.map((item,index)=>`
 <div class="rank"><span>${index+1}. ${esc(item.label)}</span><strong>${esc(playLabel(item.count))}</strong></div>`).join(""):`<div class="empty">${esc(t("empty"))}</div>`;
 }
-
 function renderHistory(){
 const query=normalize($("historySearch").value);
 const provider=$("historyFilter").value;
@@ -1889,7 +1565,6 @@ ${e.count>1?" · "+esc(playLabel(e.count)):""}
 
 $("moreHistory").hidden=filtered.length<=historyLimit;
 }
-
 function clearProvider(provider){
 if(!confirm(t("clearConfirm")))return;
 const history=state.history.filter(e=>e.provider!==provider);
@@ -1909,7 +1584,6 @@ $("dataInfo").innerHTML=
 $("clearApple").disabled=apple===0;
 $("clearSpotify").disabled=spotify===0;
 }
-
 function exportBackup(){
 if(storageBlocked){alert(t("loadError"));return}
 const now=new Date();
@@ -1926,7 +1600,6 @@ a.remove();
 setTimeout(()=>URL.revokeObjectURL(url),30000);
 toast(t("backupCreated"));
 }
-
 async function restoreBackup(file){
 if(!file)return;
 try{
@@ -1943,7 +1616,6 @@ toast(t("restored"));
 }
 }catch{alert(t("invalidFile"))}
 }
-
 function renderAll(){
 renderStats();
 renderResume();
@@ -2003,7 +1675,6 @@ invalidateSuggestions("title");
 }
 $("url").value="";
 updateDiscoveryLinks();
-
 if(event.isComposing){
 invalidateSuggestions(field);
 return;
@@ -2124,7 +1795,6 @@ setTab("discover");
 renderAll();
 
 if(storageBlocked)setTimeout(()=>alert(t("loadError")),100);
-
 </script>
 </body>
 </html>
