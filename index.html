@@ -78,7 +78,9 @@ p{margin:0}
   flex-shrink:0;
 }
 button,input,textarea,select{font:inherit}
-button,a,input,textarea,select{-webkit-tap-highlight-color:transparent}
+button,a,input,textarea,select{
+  -webkit-tap-highlight-color:transparent;
+}
 button{
   cursor:pointer;
   color:var(--text);
@@ -194,11 +196,7 @@ textarea{min-height:92px;resize:vertical}
 }
 .full{width:100%;margin-top:14px}
 .danger{color:var(--danger)}
-.row{
-  display:flex;
-  gap:8px;
-  align-items:center;
-}
+.row{display:flex;gap:8px;align-items:center}
 .row>*{min-width:0}
 .grow{flex:1}
 .grid2{
@@ -225,12 +223,21 @@ summary{
   cursor:pointer;
   min-height:30px;
 }
+.search-wrap{position:relative}
 .suggestions{
+  position:absolute;
+  top:100%;
+  left:0;
+  right:0;
+  z-index:30;
   background:var(--card);
   border:1px solid var(--line);
   border-radius:10px;
-  margin-top:5px;
-  overflow:hidden;
+  margin-top:4px;
+  max-height:240px;
+  overflow:auto;
+  overscroll-behavior:contain;
+  box-shadow:0 6px 20px #0002;
 }
 .suggestions:empty{display:none}
 .suggestion{
@@ -246,8 +253,15 @@ summary{
   align-items:flex-start;
 }
 .suggestion:last-child{border-bottom:none}
-.suggestion strong{font-size:14px}
-.suggestion small{color:var(--muted);font-size:11px}
+.suggestion strong{
+  font-size:14px;
+  overflow-wrap:anywhere;
+}
+.suggestion small{
+  color:var(--muted);
+  font-size:11px;
+  overflow-wrap:anywhere;
+}
 .suggestion-message{
   color:var(--muted);
   font-size:12px;
@@ -259,6 +273,7 @@ summary{
   gap:6px;
   margin-top:12px;
 }
+.links:empty{display:none}
 .link{
   color:var(--accent);
   background:var(--soft);
@@ -339,8 +354,16 @@ summary{
   font-weight:600;
 }
 .node.root rect{stroke:var(--accent)}
-.node:focus rect{stroke:var(--accent);stroke-width:2.5}
-.map-edge{stroke:var(--muted);stroke-width:1.3;fill:none;opacity:.65}
+.node:focus rect{
+  stroke:var(--accent);
+  stroke-width:2.5;
+}
+.map-edge{
+  stroke:var(--muted);
+  stroke-width:1.3;
+  fill:none;
+  opacity:.65;
+}
 .history-item{
   padding:11px 0;
   border-bottom:1px solid var(--line);
@@ -379,6 +402,57 @@ summary{
   box-shadow:0 5px 25px #0002;
 }
 [hidden]{display:none!important}
+
+@media(max-width:600px){
+  main{
+    padding-top:16px;
+  }
+  header{
+    margin-bottom:12px;
+  }
+  main>.stats{
+    margin-bottom:10px;
+  }
+  main>.stats .stat{
+    padding-top:8px;
+    padding-bottom:8px;
+  }
+  nav{
+    margin-bottom:10px;
+  }
+  nav button{
+    min-height:38px;
+    padding:6px 3px;
+  }
+  #discoverPage>.card:first-child{
+    padding:12px 16px;
+  }
+  #discoverPage>.card:first-child h2{
+    margin-bottom:6px;
+  }
+  #entryForm label{
+    margin-top:8px;
+    margin-bottom:4px;
+  }
+  #entryForm input,
+  #entryForm select{
+    min-height:44px;
+    padding:8px 12px;
+  }
+  #entryForm .full{
+    margin-top:10px;
+  }
+  #discoveryLinks{
+    margin-top:6px;
+  }
+  #discoveryLinks .link{
+    padding:5px 8px;
+  }
+  #entryDetails{
+    margin-top:10px;
+    padding-top:8px;
+  }
+}
 @media(max-width:360px){
   h1{font-size:25px}
   main{padding-left:12px;padding-right:12px}
@@ -389,11 +463,12 @@ summary{
 </head>
 <body>
 <main>
+
 <header>
   <div>
     <h1>MUSIC OS</h1>
     <p class="subtitle">Discover. Connect. Rediscover.</p>
-    <p class="version">v1.0.0</p>
+    <p class="version">v1.0.1</p>
   </div>
   <div class="controls">
     <button id="languageButton" class="pill">EN</button>
@@ -428,11 +503,16 @@ summary{
   <div class="card">
     <h2 id="formTitle" data-l="discoverTitle"></h2>
     <p class="muted" data-l="discoverHint"></p>
+
     <form id="entryForm">
       <label for="artist" data-l="artist"></label>
-      <input id="artist" required maxlength="250" autocomplete="off"
-        data-p="artistPlaceholder">
-      <div id="artistSuggestions" class="suggestions"></div>
+
+      <div class="search-wrap">
+        <input id="artist" required maxlength="250"
+          autocomplete="off" autocapitalize="off"
+          spellcheck="false" data-p="artistPlaceholder">
+        <div id="artistSuggestions" class="suggestions"></div>
+      </div>
 
       <label for="kind" data-l="type"></label>
       <select id="kind">
@@ -443,9 +523,11 @@ summary{
 
       <div id="titleGroup" hidden>
         <label for="title" id="titleLabel"></label>
-        <input id="title" maxlength="250" autocomplete="off"
-          data-p="titlePlaceholder">
-        <div id="titleSuggestions" class="suggestions"></div>
+        <div class="search-wrap">
+          <input id="title" maxlength="250" autocomplete="off"
+            data-p="titlePlaceholder">
+          <div id="titleSuggestions" class="suggestions"></div>
+        </div>
       </div>
 
       <div id="discoveryLinks" class="links"></div>
@@ -466,8 +548,9 @@ summary{
         </div>
       </div>
 
-      <button id="saveButton" class="primary full" type="submit"
-        data-l="save"></button>
+      <button id="saveButton" class="primary full"
+        type="submit" data-l="save"></button>
+
       <button id="cancelEdit" class="full" type="button"
         data-l="cancelEdit" hidden></button>
 
@@ -498,7 +581,8 @@ summary{
         </select>
 
         <label for="source" data-l="source"></label>
-        <input id="source" maxlength="250" data-p="sourcePlaceholder">
+        <input id="source" maxlength="250"
+          data-p="sourcePlaceholder">
 
         <label for="url" data-l="link"></label>
         <input id="url" type="url" maxlength="2000"
@@ -509,13 +593,15 @@ summary{
           data-p="notePlaceholder"></textarea>
       </details>
     </form>
+
     <datalist id="knownArtists"></datalist>
   </div>
 
   <div class="card">
     <h2 data-l="resume"></h2>
     <div id="resumeList"></div>
-    <button id="openLater" class="full" data-l="allLater"></button>
+    <button id="openLater" class="full"
+      data-l="allLater"></button>
   </div>
 
   <div class="card">
@@ -538,7 +624,6 @@ summary{
   <div class="card">
     <h2 data-l="mapTitle"></h2>
     <p class="muted" data-l="mapHint"></p>
-
     <label for="mapFilter" data-l="artist"></label>
     <select id="mapFilter"></select>
     <div id="musicMap" class="map-scroll"></div>
@@ -572,12 +657,15 @@ summary{
         <option value="rating" data-l="ratingOrder"></option>
       </select>
     </div>
-    <p id="libraryCount" class="muted" style="margin-top:10px"></p>
+
+    <p id="libraryCount" class="muted"
+      style="margin-top:10px"></p>
   </div>
 
   <div id="libraryList"></div>
 
-  <button id="moreLibrary" class="full" data-l="showMore" hidden></button>
+  <button id="moreLibrary" class="full"
+    data-l="showMore" hidden></button>
 
   <div class="card" style="margin-top:14px">
     <h2 data-l="journalTitle"></h2>
@@ -604,7 +692,9 @@ summary{
         <div class="stat-label" data-l="hours"></div>
       </div>
     </div>
-    <p class="muted" style="margin-top:8px" data-l="durationHint"></p>
+
+    <p class="muted" style="margin-top:8px"
+      data-l="durationHint"></p>
   </div>
 
   <div class="card">
@@ -619,7 +709,6 @@ summary{
 
   <div class="card">
     <h2 data-l="recentHistory"></h2>
-
     <input id="historySearch" data-p="searchPlaceholder">
 
     <select id="historyFilter" style="margin-top:8px">
@@ -629,7 +718,9 @@ summary{
     </select>
 
     <div id="historyList" style="margin-top:10px"></div>
-    <button id="moreHistory" class="full" data-l="showMore" hidden></button>
+
+    <button id="moreHistory" class="full"
+      data-l="showMore" hidden></button>
   </div>
 
   <div class="card">
@@ -639,20 +730,25 @@ summary{
     <button id="importApple" class="full">
       Apple Music — CSV
     </button>
-    <input id="appleFile" type="file" accept=".csv,text/csv"
-      multiple hidden>
+    <input id="appleFile" type="file"
+      accept=".csv,text/csv" multiple hidden>
 
     <button id="importSpotify" class="full">
       Spotify — JSON
     </button>
-    <input id="spotifyFile" type="file" accept=".json,application/json"
-      multiple hidden>
+    <input id="spotifyFile" type="file"
+      accept=".json,application/json" multiple hidden>
 
     <div class="links">
       <a class="link" href="https://privacy.apple.com/"
-        target="_blank" rel="noopener noreferrer">Apple Data &amp; Privacy</a>
-      <a class="link" href="https://www.spotify.com/account/privacy/"
-        target="_blank" rel="noopener noreferrer">Spotify Privacy</a>
+        target="_blank" rel="noopener noreferrer">
+        Apple Data &amp; Privacy
+      </a>
+      <a class="link"
+        href="https://www.spotify.com/account/privacy/"
+        target="_blank" rel="noopener noreferrer">
+        Spotify Privacy
+      </a>
     </div>
 
     <div class="notice" data-l="syncNotice"></div>
@@ -663,10 +759,13 @@ summary{
   <div class="card">
     <h2 data-l="backup"></h2>
     <p class="muted" data-l="backupHint"></p>
+
     <button id="exportButton" class="primary full"
       data-l="exportBackup"></button>
+
     <button id="restoreButton" class="full"
       data-l="restoreBackup"></button>
+
     <input id="restoreFile" type="file"
       accept=".json,application/json" hidden>
   </div>
@@ -674,8 +773,10 @@ summary{
   <div class="card">
     <h2 data-l="dataManagement"></h2>
     <div id="dataInfo" class="muted"></div>
+
     <button id="clearApple" class="full danger"
       data-l="clearApple"></button>
+
     <button id="clearSpotify" class="full danger"
       data-l="clearSpotify"></button>
   </div>
@@ -688,10 +789,12 @@ summary{
   <div class="card">
     <h2 data-l="about"></h2>
     <p class="muted" data-l="aboutHint"></p>
+
     <div class="links">
       <a class="link"
         href="https://github.com/masa-builds-ai/music-os"
         target="_blank" rel="noopener noreferrer">GitHub</a>
+
       <a class="link"
         href="https://masa-builds-ai.github.io/build-os/"
         target="_blank" rel="noopener noreferrer">BUILD OS</a>
@@ -705,9 +808,8 @@ summary{
 <script>
 "use strict";
 
-const VERSION="1.0.0";
+const VERSION="1.0.1";
 const STORAGE_KEY="music_os_v1";
-
 const $=id=>document.getElementById(id);
 
 const dictionary={
@@ -740,26 +842,44 @@ const dictionary={
   cancelEdit:["編集をキャンセル","Cancel editing"],
   moreDetails:["もっと詳しく記録する","Add more details"],
   foundThrough:["発掘元のアーティスト","Discovered through"],
-  parentPlaceholder:["どのアーティストから発見？","Which artist led you here?"],
+  parentPlaceholder:[
+    "どのアーティストから発見？",
+    "Which artist led you here?"
+  ],
   genre:["ジャンル","Genre"],
   tags:["タグ","Tags"],
-  tagPlaceholder:["タグをカンマ区切りで入力","Separate tags with commas"],
+  tagPlaceholder:[
+    "タグをカンマ区切りで入力",
+    "Separate tags with commas"
+  ],
   rating:["評価","Rating"],
   unrated:["未評価","Not rated"],
   source:["情報源","Source"],
-  sourcePlaceholder:["Apple Music、友人、記事など","Apple Music, friend, article..."],
+  sourcePlaceholder:[
+    "Apple Music、友人、記事など",
+    "Apple Music, friend, article..."
+  ],
   link:["リンク","Link"],
   notes:["感想・背景知識・メモ","Thoughts, context and notes"],
-  notePlaceholder:["音楽の印象、背景、次に調べたいこと","Impressions, background and what to explore next"],
+  notePlaceholder:[
+    "音楽の印象、背景、次に調べたいこと",
+    "Impressions, background and what to explore next"
+  ],
   resume:["発掘を再開する","Continue discovering"],
-  allLater:["未試聴候補をすべて見る","View all pending discoveries"],
+  allLater:[
+    "未試聴候補をすべて見る",
+    "View all pending discoveries"
+  ],
   batchAdd:["発掘候補を一括登録","Add discoveries in bulk"],
   batchHint:[
     "1行に1アーティスト。楽曲も登録する場合は「アーティスト | 曲名」。",
     "One artist per line. For a track, use Artist | Track."
   ],
   candidates:["発掘候補","Discoveries"],
-  batchPlaceholder:["アーティスト名\nアーティスト名 | 曲名","Artist name\nArtist name | Track name"],
+  batchPlaceholder:[
+    "アーティスト名\nアーティスト名 | 曲名",
+    "Artist name\nArtist name | Track name"
+  ],
   addCandidates:["一括保存する","Save discoveries"],
   mapTitle:["自分だけの音楽地図","Your music map"],
   mapHint:[
@@ -806,12 +926,18 @@ const dictionary={
   exportBackup:["バックアップを書き出す","Export backup"],
   restoreBackup:["バックアップを復元する","Restore backup"],
   dataManagement:["データ管理","Data management"],
-  clearApple:["Apple Musicの履歴を削除","Clear Apple Music history"],
-  clearSpotify:["Spotifyの履歴を削除","Clear Spotify history"],
+  clearApple:[
+    "Apple Musicの履歴を削除",
+    "Clear Apple Music history"
+  ],
+  clearSpotify:[
+    "Spotifyの履歴を削除",
+    "Clear Spotify history"
+  ],
   privacy:["プライバシー","Privacy"],
   privacyHint:[
-    "保存した音楽情報・履歴は端末内に保存されます。検索時のみ入力した検索語がAppleの検索APIに送信されます。バックアップの管理は利用者自身で行ってください。",
-    "Saved music and listening history remain in this browser. Search terms are sent to Apple's search API when suggestions are requested. Keep your own backups."
+    "保存した音楽情報・履歴は端末内に保存されます。検索時のみ入力した検索語がAppleまたはMusicBrainzの検索APIに送信されます。バックアップの管理は利用者自身で行ってください。",
+    "Saved music and listening history remain in this browser. Search terms are sent to Apple or MusicBrainz when suggestions are requested. Keep your own backups."
   ],
   about:["MUSIC OSについて","About MUSIC OS"],
   aboutHint:[
@@ -828,15 +954,17 @@ const dictionary={
     "No suggestions found. You can enter the name manually."
   ],
   apiError:[
-    "検索に接続できません。手動入力できます。",
-    "Search unavailable. Manual entry is still available."
+    "検索に接続できません。再試行または手動入力できます。",
+    "Search unavailable. Retry or enter manually."
   ],
   apiLimit:[
-    "検索回数の上限です。少し時間を置くか手動入力してください。",
-    "Search limit reached. Try again later or enter manually."
+    "検索回数の上限です。少し時間を置いてください。",
+    "Search limit reached. Try again shortly."
   ],
+  retry:["再検索","Retry"],
   localResult:["ライブラリ","Your library"],
   catalogResult:["Appleの検索結果","Apple search result"],
+  musicBrainzResult:["MusicBrainzの検索結果","MusicBrainz search result"],
   edit:["編集","Edit"],
   editing:["音楽情報を編集","Edit music entry"],
   delete:["削除","Delete"],
@@ -854,17 +982,17 @@ const dictionary={
     "Saved data could not be read. Restore a backup without overwriting the existing data."
   ],
   deleted:["削除しました","Deleted"],
-  confirmDelete:["この記録を削除しますか？","Delete this entry?"],
+  confirmDelete:[
+    "この記録を削除しますか？",
+    "Delete this entry?"
+  ],
   confirmRestore:[
     "現在のデータをバックアップの内容に置き換えますか？",
     "Replace current data with this backup?"
   ],
   restored:["復元しました","Backup restored"],
   invalidFile:["対応していないファイルです。","Unsupported file format."],
-  importError:[
-    "ファイルを読み込めませんでした。",
-    "Unable to read the file."
-  ],
+  importError:["ファイルを読み込めませんでした。","Unable to read the file."],
   importing:["ファイルを解析中…","Reading files..."],
   noImport:[
     "新しく取り込める再生記録がありません。",
@@ -949,32 +1077,44 @@ function validDay(value){
 
 function uid(){
   if(globalThis.crypto?.randomUUID)return crypto.randomUUID();
-  return Date.now().toString(36)+"-"+Math.random().toString(36).slice(2);
+  return Date.now().toString(36)+"-"+
+    Math.random().toString(36).slice(2);
 }
 
 function number(value){
-  return Number(value||0).toLocaleString(state.lang==="ja"?"ja-JP":"en-US");
+  return Number(value||0)
+    .toLocaleString(state.lang==="ja"?"ja-JP":"en-US");
 }
 
 function formatDate(value){
   if(!value)return "";
-  const d=new Date(
-    validDay(value)?value+"T12:00:00":value
-  );
+  const d=new Date(validDay(value)?value+"T12:00:00":value);
+
   if(Number.isNaN(d.getTime()))return value;
-  return d.toLocaleDateString(state.lang==="ja"?"ja-JP":"en-US",{
-    year:"numeric",month:"short",day:"numeric"
-  });
+
+  return d.toLocaleDateString(
+    state.lang==="ja"?"ja-JP":"en-US",
+    {year:"numeric",month:"short",day:"numeric"}
+  );
 }
 
 function formatTime(value){
   if(validDay(value))return formatDate(value);
+
   const d=new Date(value);
+
   if(Number.isNaN(d.getTime()))return value;
-  return d.toLocaleString(state.lang==="ja"?"ja-JP":"en-US",{
-    year:"numeric",month:"short",day:"numeric",
-    hour:"2-digit",minute:"2-digit"
-  });
+
+  return d.toLocaleString(
+    state.lang==="ja"?"ja-JP":"en-US",
+    {
+      year:"numeric",
+      month:"short",
+      day:"numeric",
+      hour:"2-digit",
+      minute:"2-digit"
+    }
+  );
 }
 
 function itemLabel(n){
@@ -1000,11 +1140,16 @@ function defaultState(){
 
 function sanitizeEntry(item){
   if(!item||typeof item!=="object")return null;
+
   const artist=clean(item.artist,250);
+
   if(!artist)return null;
+
   const kind=["artist","track","album"].includes(item.kind)?
     item.kind:"artist";
+
   const title=kind==="artist"?"":clean(item.title,250);
+
   if(kind!=="artist"&&!title)return null;
 
   return {
@@ -1031,7 +1176,9 @@ function sanitizeEntry(item){
 
 function sanitizeHistory(item){
   if(!item||typeof item!=="object")return null;
+
   const provider=item.provider;
+
   if(!["apple","spotify"].includes(provider))return null;
 
   const artist=clean(item.artist,500);
@@ -1039,22 +1186,22 @@ function sanitizeHistory(item){
   const time=clean(item.time,100);
   const count=Math.floor(Number(item.count??1));
 
-  if(!artist||!title||!time||!Number.isFinite(count)||count<=0)return null;
+  if(!artist||!title||!time||
+    !Number.isFinite(count)||count<=0)return null;
 
-  if(!validDay(time)&&Number.isNaN(new Date(time).getTime()))return null;
+  if(!validDay(time)&&
+    Number.isNaN(new Date(time).getTime()))return null;
 
   const rawMs=Number(item.ms);
-  const ms=item.ms===null||item.ms===undefined||item.ms===""||
+
+  const ms=item.ms===null||
+    item.ms===undefined||item.ms===""||
     !Number.isFinite(rawMs)||rawMs<0?null:rawMs;
 
   return {
-    provider,
-    artist,
-    title,
+    provider,artist,title,
     album:clean(item.album,500),
-    time,
-    ms,
-    count,
+    time,ms,count,
     mode:clean(item.mode,50)
   };
 }
@@ -1072,11 +1219,13 @@ function historyKey(item){
 
 function sanitizeState(raw){
   if(!raw||raw.schema!==1||
-    !Array.isArray(raw.entries)||!Array.isArray(raw.history)){
+    !Array.isArray(raw.entries)||
+    !Array.isArray(raw.history)){
     throw new Error("Invalid data");
   }
 
   const result=defaultState();
+
   result.lang=raw.lang==="en"?"en":"ja";
   result.theme=raw.theme==="dark"?"dark":"light";
 
@@ -1084,8 +1233,11 @@ function sanitizeState(raw){
 
   for(const value of raw.entries){
     const item=sanitizeEntry(value);
+
     if(!item)throw new Error("Invalid library entry");
+
     if(ids.has(item.id))item.id=uid();
+
     ids.add(item.id);
     result.entries.push(item);
   }
@@ -1094,19 +1246,26 @@ function sanitizeState(raw){
 
   for(const value of raw.history){
     const item=sanitizeHistory(value);
+
     if(!item)throw new Error("Invalid listening record");
+
     const key=historyKey(item);
+
     if(keys.has(key))continue;
+
     keys.add(key);
     result.history.push(item);
   }
 
   for(const provider of ["apple","spotify"]){
-    const modes=[...new Set(result.history
-      .filter(x=>x.provider===provider)
-      .map(x=>x.mode).filter(Boolean))];
+    const modes=[...new Set(
+      result.history.filter(x=>x.provider===provider)
+        .map(x=>x.mode).filter(Boolean)
+    )];
 
-    if(modes.length>1)throw new Error("Mixed import formats");
+    if(modes.length>1){
+      throw new Error("Mixed import formats");
+    }
 
     result.importModes[provider]=modes[0]||
       clean(raw.importModes?.[provider],50);
@@ -1120,6 +1279,7 @@ let storageBlocked=false;
 
 try{
   const raw=localStorage.getItem(STORAGE_KEY);
+
   if(raw)state=sanitizeState(JSON.parse(raw));
 }catch{
   storageBlocked=true;
@@ -1136,6 +1296,7 @@ let busy=false;
 function toast(message){
   $("toast").textContent=message;
   $("toast").hidden=false;
+
   clearTimeout(toastTimer);
   toastTimer=setTimeout(()=>$("toast").hidden=true,3500);
 }
@@ -1168,31 +1329,39 @@ function applyLanguage(){
     el.placeholder=t(el.dataset.p);
   });
 
-  $("languageButton").textContent=state.lang==="ja"?"EN":"JP";
+  $("languageButton").textContent=
+    state.lang==="ja"?"EN":"JP";
+
   $("themeButton").textContent=
     state.theme==="light"?t("dark"):t("light");
 
-  $("formTitle").textContent=editingId?t("editing"):t("discoverTitle");
+  $("formTitle").textContent=
+    editingId?t("editing"):t("discoverTitle");
+
   updateKind();
 }
 
 function applyTheme(){
   document.documentElement.dataset.theme=state.theme;
+
   document.querySelector('meta[name="theme-color"]').content=
     state.theme==="dark"?"#0c1421":"#f5f7fa";
 }
 
 function setTab(tab){
-  if(!["discover","map","library","history","settings"].includes(tab))return;
+  const tabs=["discover","map","library","history","settings"];
+
+  if(!tabs.includes(tab))return;
 
   activeTab=tab;
 
-  for(const name of ["discover","map","library","history","settings"]){
+  for(const name of tabs){
     $(name+"Page").hidden=name!==tab;
   }
 
   document.querySelectorAll("[data-tab]").forEach(button=>{
     const active=button.dataset.tab===tab;
+
     button.classList.toggle("active",active);
     button.setAttribute("aria-selected",String(active));
   });
@@ -1214,40 +1383,61 @@ function getArtistNames(){
     }
   }
 
-  return [...names.values()].sort((a,b)=>a.localeCompare(b,state.lang));
+  return [...names.values()]
+    .sort((a,b)=>a.localeCompare(b,state.lang));
 }
 
 function renderStats(){
-  $("artistCount").textContent=number(getArtistNames().length);
+  $("artistCount").textContent=
+    number(getArtistNames().length);
+
   $("laterCount").textContent=number(
     state.entries.filter(x=>x.status==="later").length
   );
+
   $("favoriteCount").textContent=number(
-    state.entries.filter(x=>["liked","loved"].includes(x.status)).length
+    state.entries.filter(x=>
+      ["liked","loved"].includes(x.status)
+    ).length
   );
 
   $("knownArtists").innerHTML=getArtistNames()
-    .map(name=>`<option value="${esc(name)}"></option>`).join("");
+    .map(name=>`<option value="${esc(name)}"></option>`)
+    .join("");
 }
 
 function searchLinks(artist,title="",url=""){
   const q=[artist,title].filter(Boolean).join(" ").trim();
+
   if(!q)return "";
 
   const encoded=encodeURIComponent(q);
+
   const destinations=[
-    ["Apple Music","https://music.apple.com/jp/search?term="+encoded],
-    ["Spotify","https://open.spotify.com/search/"+encoded],
-    ["Bandcamp","https://bandcamp.com/search?q="+encoded]
+    [
+      "Apple Music",
+      "https://music.apple.com/jp/search?term="+encoded
+    ],
+    [
+      "Spotify",
+      "https://open.spotify.com/search/"+encoded
+    ],
+    [
+      "Bandcamp",
+      "https://bandcamp.com/search?q="+encoded
+    ]
   ];
 
-  if(safeUrl(url))destinations.unshift([
-    state.lang==="ja"?"保存したリンク":"Saved link",
-    safeUrl(url)
-  ]);
+  if(safeUrl(url)){
+    destinations.unshift([
+      state.lang==="ja"?"保存したリンク":"Saved link",
+      safeUrl(url)
+    ]);
+  }
 
   return destinations.map(([label,href])=>
-    `<a class="link" href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(label)}</a>`
+    `<a class="link" href="${esc(href)}"
+      target="_blank" rel="noopener noreferrer">${esc(label)}</a>`
   ).join("");
 }
 
@@ -1260,9 +1450,11 @@ function updateDiscoveryLinks(){
 
 function updateKind(){
   const kind=$("kind").value;
+
   $("titleGroup").hidden=kind==="artist";
   $("title").required=kind!=="artist";
   $("titleLabel").textContent=t(kind==="album"?"album":"track");
+
   updateDiscoveryLinks();
 }
 
@@ -1275,13 +1467,20 @@ function sameEntry(a,b){
   if(normalize(a.artist)!==normalize(b.artist))return false;
   if(normalize(a.title)!==normalize(b.title))return false;
 
-  if(a.artistId&&b.artistId&&a.artistId!==b.artistId)return false;
+  if(a.artistId&&b.artistId&&a.artistId!==b.artistId){
+    const aMB=a.artistId.startsWith("mb:");
+    const bMB=b.artistId.startsWith("mb:");
+
+    if(aMB===bMB)return false;
+  }
+
   return true;
 }
 
 function resetForm(){
   editingId=null;
   selectedArtistId="";
+
   $("entryForm").reset();
   $("date").value=dateLocal();
   $("entryDetails").open=false;
@@ -1340,7 +1539,9 @@ function saveEntry(event){
     entry.parent="";
   }
 
-  if(state.entries.some(x=>x.id!==entry.id&&sameEntry(x,entry))){
+  if(state.entries.some(x=>
+    x.id!==entry.id&&sameEntry(x,entry)
+  )){
     toast(t("duplicate"));
     return;
   }
@@ -1355,15 +1556,18 @@ function saveEntry(event){
     resetForm();
     renderAll();
     toast(t("saved"));
+
     if(wasEditing)setTab("library");
   }
 }
 
 function editEntry(id){
   const e=state.entries.find(x=>x.id===id);
+
   if(!e)return;
 
   resetForm();
+
   editingId=e.id;
   selectedArtistId=e.artistId||"";
 
@@ -1380,6 +1584,7 @@ function editEntry(id){
 
   updateKind();
   setTab("discover");
+
   window.scrollTo({top:0,behavior:"smooth"});
 }
 
@@ -1390,6 +1595,7 @@ function deleteEntry(id){
 
   if(commit({...state,entries})){
     if(editingId===id)resetForm();
+
     renderAll();
     toast(t("deleted"));
   }
@@ -1412,6 +1618,7 @@ function addBatch(){
   const lines=$("batchText").value.split(/\r?\n/);
   const parent=clean($("batchParent").value,250);
   const entries=[...state.entries];
+
   let added=0;
   let skipped=0;
 
@@ -1449,19 +1656,40 @@ function addBatch(){
   if(commit({...state,entries})){
     $("batchText").value="";
     renderAll();
-    toast(`${number(added)} ${t("added")} / ${number(skipped)} ${t("skipped")}`);
+
+    toast(
+      `${number(added)} ${t("added")} / `+
+      `${number(skipped)} ${t("skipped")}`
+    );
   }
 }
 
+/* Search and autocomplete */
+
 const suggestionTimers={};
 const suggestionRequests={artist:0,title:0};
+const suggestionControllers={artist:null,title:null};
 const suggestionCache=new Map();
-let apiTimes=[];
-let callbackCounter=0;
+
+let appleRequestTimes=[];
+let appleBlockedUntil=0;
+let mbNextRequest=0;
+let mbQueue=Promise.resolve();
+let mbBlockedUntil=0;
+
+function cancelSuggestionRequest(field){
+  clearTimeout(suggestionTimers[field]);
+
+  suggestionRequests[field]++;
+
+  if(suggestionControllers[field]){
+    suggestionControllers[field].abort();
+    suggestionControllers[field]=null;
+  }
+}
 
 function invalidateSuggestions(field){
-  clearTimeout(suggestionTimers[field]);
-  suggestionRequests[field]++;
+  cancelSuggestionRequest(field);
   $(field+"Suggestions").replaceChildren();
 }
 
@@ -1474,14 +1702,18 @@ function localSuggestions(field,query){
     if(field==="title"&&e.kind!==$("kind").value)continue;
 
     const name=field==="artist"?e.artist:e.title;
+
     if(!name||!normalize(name).includes(q))continue;
 
     if(field==="title"&&$("artist").value.trim()&&
-      normalize(e.artist)!==normalize($("artist").value))continue;
+      normalize(e.artist)!==normalize($("artist").value)){
+      continue;
+    }
 
     const key=normalize(name)+"|"+normalize(e.artist);
 
     if(seen.has(key))continue;
+
     seen.add(key);
 
     results.push({
@@ -1500,72 +1732,420 @@ function localSuggestions(field,query){
   return results;
 }
 
-function appleSearch(query,entity){
-  const key=entity+"|"+normalize(query);
+function abortError(){
+  return new DOMException("Aborted","AbortError");
+}
 
-  if(suggestionCache.has(key)){
-    return Promise.resolve(suggestionCache.get(key));
-  }
+function checkAbort(signal){
+  if(signal?.aborted)throw abortError();
+}
 
-  const now=Date.now();
-  apiTimes=apiTimes.filter(time=>now-time<60000);
+async function fetchJSON(url,signal,timeout=5500){
+  checkAbort(signal);
 
-  if(apiTimes.length>=18){
-    return Promise.reject(new Error("limit"));
-  }
+  const controller=new AbortController();
 
-  apiTimes.push(now);
+  const onAbort=()=>controller.abort();
 
-  return new Promise((resolve,reject)=>{
-    const callback="musicOSSearch_"+Date.now()+"_"+(++callbackCounter);
-    const script=document.createElement("script");
-    let finished=false;
-    let timeout;
+  signal?.addEventListener("abort",onAbort,{once:true});
 
-    function finish(error,data){
-      if(finished)return;
-      finished=true;
+  const timer=setTimeout(()=>controller.abort(),timeout);
 
-      clearTimeout(timeout);
-      script.remove();
-
-      if(error){
-        window[callback]=()=>{};
-        setTimeout(()=>delete window[callback],60000);
-        reject(error);
-      }else{
-        delete window[callback];
-
-        const results=Array.isArray(data?.results)?data.results:[];
-
-        if(suggestionCache.size>200)suggestionCache.clear();
-        suggestionCache.set(key,results);
-        resolve(results);
-      }
-    }
-
-    window[callback]=data=>finish(null,data);
-
-    const params=new URLSearchParams({
-      term:query,
-      country:"JP",
-      media:"music",
-      entity,
-      limit:"10",
-      callback
+  try{
+    const response=await fetch(url,{
+      method:"GET",
+      mode:"cors",
+      credentials:"omit",
+      signal:controller.signal
     });
 
-    script.src="https://itunes.apple.com/search?"+params.toString();
-    script.async=true;
-    script.onerror=()=>finish(new Error("network"));
+    if(!response.ok){
+      const error=new Error("HTTP "+response.status);
+      error.status=response.status;
+      error.retryAfter=response.headers.get("Retry-After");
+      throw error;
+    }
 
-    timeout=setTimeout(()=>finish(new Error("timeout")),8000);
-    document.head.appendChild(script);
+    const text=await response.text();
+
+    return JSON.parse(text);
+
+  }finally{
+    clearTimeout(timer);
+    signal?.removeEventListener("abort",onAbort);
+  }
+}
+
+function cacheSet(key,items){
+  if(suggestionCache.size>=200){
+    suggestionCache.delete(suggestionCache.keys().next().value);
+  }
+
+  suggestionCache.set(key,{
+    items,
+    expires:Date.now()+10*60*1000
   });
 }
 
-function renderSuggestions(field,results,message=""){
+function cacheGet(key){
+  const cached=suggestionCache.get(key);
+
+  if(!cached)return null;
+
+  if(cached.expires<Date.now()){
+    suggestionCache.delete(key);
+    return null;
+  }
+
+  return cached.items;
+}
+
+async function appleSearch(query,entity,signal){
+  checkAbort(signal);
+
+  const now=Date.now();
+
+  if(now<appleBlockedUntil){
+    throw new Error("limit");
+  }
+
+  appleRequestTimes=appleRequestTimes.filter(
+    time=>now-time<60000
+  );
+
+  if(appleRequestTimes.length>=15){
+    throw new Error("limit");
+  }
+
+  appleRequestTimes.push(now);
+
+  const params=new URLSearchParams({
+    term:query,
+    country:"JP",
+    media:"music",
+    entity,
+    limit:"15",
+    lang:"en_us"
+  });
+
+  if(entity==="musicArtist"){
+    params.set("attribute","artistTerm");
+  }
+
+  try{
+    const data=await fetchJSON(
+      "https://itunes.apple.com/search?"+params.toString(),
+      signal
+    );
+
+    if(!Array.isArray(data?.results)){
+      throw new Error("Invalid response");
+    }
+
+    return data.results;
+
+  }catch(error){
+    checkAbort(signal);
+
+    if(error.status===429){
+      const retry=Number(error.retryAfter);
+
+      appleBlockedUntil=Date.now()+
+        (Number.isFinite(retry)&&retry>0?
+          Math.max(15000,retry*1000):60000);
+    }else{
+      appleBlockedUntil=Date.now()+15000;
+    }
+
+    throw error;
+  }
+}
+
+function luceneQuote(value){
+  return '"'+String(value)
+    .replace(/\\/g,"\\\\")
+    .replace(/"/g,'\\"')+'"';
+}
+
+function luceneTerm(value){
+  return String(value)
+    .replace(/([+\-!(){}\[\]^"~*?:\\\/&|])/g,"\\$1");
+}
+
+function mbQueryPart(field,value){
+  const q=clean(value,250);
+
+  if(!q)return "";
+
+  const exact=field+":"+luceneQuote(q);
+
+  if(/\s/.test(q))return exact;
+
+  return "("+exact+" OR "+
+    field+":"+luceneTerm(q)+"*)";
+}
+
+function queueMusicBrainz(url,signal){
+  const job=mbQueue.then(async()=>{
+    checkAbort(signal);
+
+    if(Date.now()<mbBlockedUntil){
+      throw new Error("limit");
+    }
+
+    const wait=Math.max(0,mbNextRequest-Date.now());
+
+    if(wait){
+      await new Promise(resolve=>setTimeout(resolve,wait));
+    }
+
+    checkAbort(signal);
+
+    mbNextRequest=Date.now()+1200;
+
+    try{
+      return await fetchJSON(url,signal,7000);
+    }catch(error){
+      if([429,503].includes(error.status)){
+        mbBlockedUntil=Date.now()+15000;
+      }
+
+      throw error;
+    }
+  });
+
+  mbQueue=job.catch(()=>{});
+
+  return job;
+}
+
+async function musicBrainzSearch(field,value,kind,artist,signal){
+  let entity;
+  let query;
+
+  if(field==="artist"){
+    entity="artist";
+    query=mbQueryPart("artist",value);
+
+  }else if(kind==="album"){
+    entity="release-group";
+    query=mbQueryPart("releasegroup",value);
+
+    if(artist){
+      query+=" AND artist:"+luceneQuote(artist);
+    }
+
+  }else{
+    entity="recording";
+    query=mbQueryPart("recording",value);
+
+    if(artist){
+      query+=" AND artist:"+luceneQuote(artist);
+    }
+  }
+
+  const params=new URLSearchParams({
+    query,
+    fmt:"json",
+    limit:"15"
+  });
+
+  const data=await queueMusicBrainz(
+    "https://musicbrainz.org/ws/2/"+
+    entity+"/?"+params.toString(),
+    signal
+  );
+
+  if(field==="artist"){
+    if(!Array.isArray(data?.artists)){
+      throw new Error("Invalid MusicBrainz response");
+    }
+
+    return data.artists.map(a=>({
+      name:a.name,
+      artist:a.name,
+      artistId:a.id?"mb:"+a.id:"",
+      album:"",
+      genre:a.tags?.[0]?.name||"",
+      detail:[
+        a.disambiguation,
+        a.country,
+        a.type
+      ].filter(Boolean).join(" · "),
+      url:a.id?
+        "https://musicbrainz.org/artist/"+a.id:"",
+      provider:"MusicBrainz",
+      local:false
+    })).filter(x=>x.name);
+  }
+
+  const rows=kind==="album"?
+    data?.["release-groups"]:data?.recordings;
+
+  if(!Array.isArray(rows)){
+    throw new Error("Invalid MusicBrainz response");
+  }
+
+  return rows.map(r=>{
+    const credits=r["artist-credit"]||[];
+
+    const artistName=credits.map(c=>
+      (c.name||c.artist?.name||"")+(c.joinphrase||"")
+    ).join("").trim();
+
+    const id=credits[0]?.artist?.id;
+
+    return {
+      name:r.title,
+      artist:artistName||artist,
+      artistId:id?"mb:"+id:"",
+      album:kind==="album"?
+        r.title:(r.releases?.[0]?.title||""),
+      genre:r.tags?.[0]?.name||"",
+      detail:[
+        r.disambiguation,
+        r["first-release-date"]
+      ].filter(Boolean).join(" · "),
+      url:r.id?
+        "https://musicbrainz.org/"+entity+"/"+r.id:"",
+      provider:"MusicBrainz",
+      local:false
+    };
+  }).filter(x=>x.name&&x.artist);
+}
+
+function convertAppleResults(rows,field,kind){
+  return rows.map(r=>({
+    name:field==="artist"?r.artistName:
+      kind==="album"?r.collectionName:r.trackName,
+
+    artist:r.artistName,
+    artistId:String(r.artistId||""),
+    album:r.collectionName||"",
+    genre:r.primaryGenreName||"",
+
+    url:field==="artist"?
+      (r.artistLinkUrl||r.artistViewUrl||
+        (r.artistId?
+          "https://music.apple.com/jp/artist/"+r.artistId:"")):
+      kind==="album"?r.collectionViewUrl:r.trackViewUrl,
+
+    provider:"Apple Music",
+    local:false
+  })).filter(x=>x.name&&x.artist);
+}
+
+function relevance(name,query){
+  const a=normalize(name);
+  const q=normalize(query);
+
+  if(a===q)return 0;
+  if(a.startsWith(q))return 1;
+  if(a.includes(q))return 2;
+
+  return 3;
+}
+
+async function searchCatalog(field,value,kind,artist,signal){
+  const entity=field==="artist"?"musicArtist":
+    kind==="album"?"album":"song";
+
+  const query=field==="artist"?value:
+    [artist,value].filter(Boolean).join(" ");
+
+  const key=[
+    field,kind,normalize(value),
+    field==="artist"?"":normalize(artist)
+  ].join("|");
+
+  const cached=cacheGet(key);
+
+  if(cached!==null)return cached;
+
+  let appleResults=[];
+  let appleSucceeded=false;
+  let mbSucceeded=false;
+
+  try{
+    const data=await appleSearch(query,entity,signal);
+
+    checkAbort(signal);
+
+    appleSucceeded=true;
+
+    appleResults=convertAppleResults(data,field,kind);
+
+    if(field==="artist"){
+      appleResults.sort((a,b)=>
+        relevance(a.name,value)-relevance(b.name,value)
+      );
+    }
+
+  }catch{
+    checkAbort(signal);
+  }
+
+  const hasExact=appleResults.some(
+    x=>normalize(x.name)===normalize(value)
+  );
+
+  if(appleResults.length>=5||
+    (hasExact&&appleResults.length>=1)){
+    cacheSet(key,appleResults);
+    return appleResults;
+  }
+
+  let mbResults=[];
+
+  try{
+    mbResults=await musicBrainzSearch(
+      field,value,kind,artist,signal
+    );
+
+    mbSucceeded=true;
+
+  }catch{
+    checkAbort(signal);
+  }
+
+  const combined=[...appleResults,...mbResults];
+
+  const unique=new Map();
+
+  for(const item of combined){
+    const k=normalize(item.name)+"|"+
+      normalize(item.artist);
+
+    if(!unique.has(k)){
+      unique.set(k,item);
+    }else if(
+      item.provider==="MusicBrainz"&&
+      item.detail&&
+      unique.get(k).provider==="MusicBrainz"&&
+      unique.get(k).artistId!==item.artistId
+    ){
+      unique.set(k+"|"+item.artistId,item);
+    }
+  }
+
+  const results=[...unique.values()].sort((a,b)=>
+    relevance(a.name,value)-relevance(b.name,value)
+  );
+
+  if(!results.length&&!appleSucceeded&&!mbSucceeded){
+    throw new Error("network");
+  }
+
+  if(results.length){
+    cacheSet(key,results);
+  }
+
+  return results;
+}
+
+function renderSuggestions(field,results,message="",retry=false){
   const box=$(field+"Suggestions");
+
   box.replaceChildren();
 
   const seen=new Set();
@@ -1577,9 +2157,11 @@ function renderSuggestions(field,results,message=""){
       normalize(result.artist)+"|"+(result.artistId||"");
 
     if(seen.has(key))continue;
+
     seen.add(key);
 
     const button=document.createElement("button");
+
     button.type="button";
     button.className="suggestion";
 
@@ -1587,10 +2169,16 @@ function renderSuggestions(field,results,message=""){
     strong.textContent=result.name;
 
     const small=document.createElement("small");
+
+    const source=result.local?t("localResult"):
+      result.provider==="MusicBrainz"?
+        t("musicBrainzResult"):t("catalogResult");
+
     small.textContent=[
       field==="title"?result.artist:"",
       result.genre,
-      result.local?t("localResult"):t("catalogResult")
+      result.detail,
+      source
     ].filter(Boolean).join(" · ");
 
     button.append(strong,small);
@@ -1610,6 +2198,20 @@ function renderSuggestions(field,results,message=""){
     text.textContent=message;
     box.appendChild(text);
   }
+
+  if(retry){
+    const button=document.createElement("button");
+
+    button.type="button";
+    button.className="suggestion";
+    button.textContent=t("retry");
+
+    button.addEventListener("click",()=>{
+      scheduleSuggestion(field);
+    });
+
+    box.appendChild(button);
+  }
 }
 
 function selectSuggestion(field,result){
@@ -1618,13 +2220,16 @@ function selectSuggestion(field,result){
     selectedArtistId=String(result.artistId||"");
 
     if(result.genre)$("genre").value=result.genre;
+
     if(result.url&&$("kind").value==="artist"){
       $("url").value=safeUrl(result.url);
     }
+
   }else{
     $("title").value=result.name;
 
     if(result.artist)$("artist").value=result.artist;
+
     selectedArtistId=String(result.artistId||"");
 
     if(result.album)$("album").value=result.album;
@@ -1632,19 +2237,24 @@ function selectSuggestion(field,result){
     if(result.url)$("url").value=safeUrl(result.url);
   }
 
-  if(!$("source").value&&!result.local){
-    $("source").value="Apple Music";
+  if(!result.local){
+    const source=$("source").value;
+
+    if(!source||source==="Apple Music"||source==="MusicBrainz"){
+      $("source").value=result.provider||"Apple Music";
+    }
   }
 
   invalidateSuggestions("artist");
   invalidateSuggestions("title");
+
   updateDiscoveryLinks();
 }
 
 function scheduleSuggestion(field){
-  clearTimeout(suggestionTimers[field]);
+  cancelSuggestionRequest(field);
 
-  const request=++suggestionRequests[field];
+  const request=suggestionRequests[field];
   const value=$(field).value.trim();
 
   if(!value){
@@ -1654,7 +2264,7 @@ function scheduleSuggestion(field){
 
   const local=localSuggestions(field,value);
 
-  if(value.length<2){
+  if(Array.from(value).length<2){
     renderSuggestions(field,local);
     return;
   }
@@ -1662,53 +2272,54 @@ function scheduleSuggestion(field){
   renderSuggestions(field,local,t("searching"));
 
   suggestionTimers[field]=setTimeout(async()=>{
-    const kind=$("kind").value;
-    const entity=field==="artist"?"musicArtist":
-      kind==="album"?"album":"song";
+    const controller=new AbortController();
 
-    const query=field==="artist"?value:
-      [$("artist").value.trim(),value].filter(Boolean).join(" ");
+    suggestionControllers[field]=controller;
+
+    const kind=$("kind").value;
+    const artist=$("artist").value.trim();
 
     try{
-      const data=await appleSearch(query,entity);
+      const data=await searchCatalog(
+        field,value,kind,artist,controller.signal
+      );
 
       if(request!==suggestionRequests[field])return;
       if($(field).value.trim()!==value)return;
+      if(field==="title"&&$("kind").value!==kind)return;
 
-      const results=data.map(r=>({
-        name:field==="artist"?r.artistName:
-          kind==="album"?r.collectionName:r.trackName,
-        artist:r.artistName,
-        artistId:r.artistId,
-        album:r.collectionName,
-        genre:r.primaryGenreName,
-        url:field==="artist"?r.artistLinkUrl||r.artistViewUrl:
-          kind==="album"?r.collectionViewUrl:r.trackViewUrl,
-        local:false
-      })).filter(x=>x.name);
-
-      const combined=[...local,...results];
+      const combined=[...local,...data];
 
       renderSuggestions(
         field,
         combined,
         combined.length?"":t("noSuggestions")
       );
+
     }catch(error){
       if(request!==suggestionRequests[field])return;
+      if(controller.signal.aborted)return;
 
       renderSuggestions(
         field,
         local,
-        t(error.message==="limit"?"apiLimit":"apiError")
+        error.message==="limit"?
+          t("apiLimit"):t("apiError"),
+        true
       );
+
+    }finally{
+      if(suggestionControllers[field]===controller){
+        suggestionControllers[field]=null;
+      }
     }
-  },500);
+  },650);
 }
+
+/* Library */
 
 function entryHtml(e){
   const favorite=["liked","loved"].includes(e.status);
-  const title=entryTitle(e);
 
   const tags=e.tags.split(/[,、，]/)
     .map(x=>x.trim()).filter(Boolean);
@@ -1717,7 +2328,7 @@ function entryHtml(e){
     <article class="entry">
       <div class="entry-top">
         <div class="grow">
-          <div class="entry-title">${esc(title)}</div>
+          <div class="entry-title">${esc(entryTitle(e))}</div>
           ${e.kind!=="artist"?
             `<div class="entry-artist">${esc(e.artist)}</div>`:""}
           <div class="muted">
@@ -1725,31 +2336,50 @@ function entryHtml(e){
           </div>
         </div>
         ${e.rating?
-          `<span style="color:var(--accent);font-size:12px">${"★".repeat(e.rating)}</span>`:""}
+          `<span style="color:var(--accent);font-size:12px">
+            ${"★".repeat(e.rating)}
+          </span>`:""}
       </div>
+
       <div>
         <span class="chip ${favorite?"favorite":""}">
           ${esc(t(e.status))}
         </span>
-        ${e.genre?`<span class="chip">${esc(e.genre)}</span>`:""}
-        ${tags.map(tag=>`<span class="chip">${esc(tag)}</span>`).join("")}
+        ${e.genre?
+          `<span class="chip">${esc(e.genre)}</span>`:""}
+        ${tags.map(tag=>
+          `<span class="chip">${esc(tag)}</span>`
+        ).join("")}
       </div>
+
       ${e.album&&e.kind==="track"?
         `<p class="muted">${esc(t("album"))}: ${esc(e.album)}</p>`:""}
+
       ${e.parent?
         `<p class="muted">${esc(t("foundThrough"))}: ${esc(e.parent)}</p>`:""}
+
       ${e.source?
         `<p class="muted">${esc(t("source"))}: ${esc(e.source)}</p>`:""}
+
       ${e.notes?`<p>${esc(e.notes)}</p>`:""}
+
       <div class="links">
         ${searchLinks(e.artist,e.title,e.url)}
       </div>
+
       <div class="actions">
-        <button class="small-button" data-edit="${esc(e.id)}">${esc(t("edit"))}</button>
-        <button class="small-button danger" data-delete="${esc(e.id)}">${esc(t("delete"))}</button>
+        <button class="small-button" data-edit="${esc(e.id)}">
+          ${esc(t("edit"))}
+        </button>
+        <button class="small-button danger" data-delete="${esc(e.id)}">
+          ${esc(t("delete"))}
+        </button>
       </div>
+
       ${e.status==="later"?
-        `<button class="full small-button" data-listened="${esc(e.id)}">${esc(t("markListened"))}</button>`:""}
+        `<button class="full small-button" data-listened="${esc(e.id)}">
+          ${esc(t("markListened"))}
+        </button>`:""}
     </article>`;
 }
 
@@ -1768,13 +2398,17 @@ function renderResume(){
             ${e.kind!=="artist"?
               `<div class="muted">${esc(e.artist)}</div>`:""}
             ${e.parent?
-              `<div class="muted">${esc(e.parent)} → ${esc(e.artist)}</div>`:""}
+              `<div class="muted">
+                ${esc(e.parent)} → ${esc(e.artist)}
+              </div>`:""}
           </div>
           <button class="small-button" data-edit="${esc(e.id)}">
             ${esc(t("edit"))}
           </button>
         </div>
-        <div class="links">${searchLinks(e.artist,e.title,e.url)}</div>
+        <div class="links">
+          ${searchLinks(e.artist,e.title,e.url)}
+        </div>
       </div>`).join(""):
     `<div class="empty">${esc(t("noLater"))}</div>`;
 }
@@ -1786,8 +2420,8 @@ function renderLibrary(){
 
   let entries=state.entries.filter(e=>{
     const haystack=normalize([
-      e.artist,e.title,e.album,e.parent,e.genre,
-      e.tags,e.notes,e.source
+      e.artist,e.title,e.album,e.parent,
+      e.genre,e.tags,e.notes,e.source
     ].join(" "));
 
     return (!query||haystack.includes(query))&&
@@ -1795,11 +2429,19 @@ function renderLibrary(){
   });
 
   entries.sort((a,b)=>{
-    if(sort==="oldest")return a.date.localeCompare(b.date)||
-      a.createdAt.localeCompare(b.createdAt);
-    if(sort==="artist")return a.artist.localeCompare(b.artist,state.lang);
-    if(sort==="rating")return b.rating-a.rating||
-      b.date.localeCompare(a.date);
+    if(sort==="oldest"){
+      return a.date.localeCompare(b.date)||
+        a.createdAt.localeCompare(b.createdAt);
+    }
+
+    if(sort==="artist"){
+      return a.artist.localeCompare(b.artist,state.lang);
+    }
+
+    if(sort==="rating"){
+      return b.rating-a.rating||
+        b.date.localeCompare(a.date);
+    }
 
     return b.date.localeCompare(a.date)||
       b.createdAt.localeCompare(a.createdAt);
@@ -1809,7 +2451,9 @@ function renderLibrary(){
 
   $("libraryList").innerHTML=entries.length?
     entries.slice(0,libraryLimit).map(entryHtml).join(""):
-    `<div class="card empty">${esc(t(query?"noMatches":"empty"))}</div>`;
+    `<div class="card empty">
+      ${esc(t(query?"noMatches":"empty"))}
+    </div>`;
 
   $("moreLibrary").hidden=entries.length<=libraryLimit;
 
@@ -1827,6 +2471,8 @@ function renderLibrary(){
     `<div class="empty">${esc(t("noNotes"))}</div>`;
 }
 
+/* Music map */
+
 function mapData(){
   const nodes=new Map();
   const edges=new Map();
@@ -1834,7 +2480,9 @@ function mapData(){
   function addNode(name){
     const key=normalize(name);
 
-    if(!nodes.has(key))nodes.set(key,{key,name});
+    if(!nodes.has(key)){
+      nodes.set(key,{key,name});
+    }
 
     return key;
   }
@@ -1858,29 +2506,39 @@ function mapData(){
 
 function renderMap(){
   const {nodes,edges}=mapData();
+
   const current=$("mapFilter").value;
 
   $("mapFilter").innerHTML=
     `<option value="">${esc(t("all"))}</option>`+
     [...nodes.values()]
       .sort((a,b)=>a.name.localeCompare(b.name,state.lang))
-      .map(n=>`<option value="${esc(n.key)}">${esc(n.name)}</option>`)
-      .join("");
+      .map(n=>
+        `<option value="${esc(n.key)}">${esc(n.name)}</option>`
+      ).join("");
 
-  if(nodes.has(current))$("mapFilter").value=current;
+  if(nodes.has(current)){
+    $("mapFilter").value=current;
+  }
 
   const focus=$("mapFilter").value;
 
   if(!nodes.size){
-    $("musicMap").innerHTML=`<div class="empty">${esc(t("mapEmpty"))}</div>`;
-    $("connectionList").innerHTML=`<div class="empty">${esc(t("empty"))}</div>`;
+    $("musicMap").innerHTML=
+      `<div class="empty">${esc(t("mapEmpty"))}</div>`;
+
+    $("connectionList").innerHTML=
+      `<div class="empty">${esc(t("empty"))}</div>`;
+
     $("mapInfo").textContent="";
     return;
   }
 
   const adjacency=new Map();
 
-  for(const key of nodes.keys())adjacency.set(key,new Set());
+  for(const key of nodes.keys()){
+    adjacency.set(key,new Set());
+  }
 
   for(const edge of edges){
     adjacency.get(edge.from).add(edge.to);
@@ -1908,7 +2566,9 @@ function renderMap(){
   }
 
   const limited=keys.length>100;
+
   keys=keys.slice(0,100);
+
   const allowed=new Set(keys);
 
   const visibleEdges=edges.filter(e=>
@@ -1930,6 +2590,7 @@ function renderMap(){
     if(depths.has(start))return;
 
     depths.set(start,0);
+
     const queue=[start];
 
     for(let i=0;i<queue.length;i++){
@@ -1955,10 +2616,12 @@ function renderMap(){
     const depth=depths.get(key)||0;
 
     if(!layers.has(depth))layers.set(depth,[]);
+
     layers.get(depth).push(key);
   }
 
   const positions=new Map();
+
   const nodeWidth=152;
   const nodeHeight=42;
   const columnGap=194;
@@ -1994,7 +2657,6 @@ function renderMap(){
     const ay=a.y+nodeHeight/2;
     const bx=b.x;
     const by=b.y+nodeHeight/2;
-
     const middle=(ax+bx)/2;
 
     return `<path class="map-edge"
@@ -2004,15 +2666,20 @@ function renderMap(){
   const boxes=keys.map(key=>{
     const p=positions.get(key);
     const n=nodes.get(key);
+
     const short=Array.from(n.name).length>20?
-      Array.from(n.name).slice(0,19).join("")+"…":n.name;
+      Array.from(n.name).slice(0,19).join("")+"…":
+      n.name;
 
     return `<g class="node ${indegree.get(key)===0?"root":""}"
-      data-artist="${esc(n.name)}" role="button" tabindex="0"
-      aria-label="${esc(n.name)}">
+      data-artist="${esc(n.name)}"
+      role="button" tabindex="0" aria-label="${esc(n.name)}">
+
       <title>${esc(n.name)}</title>
-      <rect x="${p.x}" y="${p.y}" width="${nodeWidth}"
-        height="${nodeHeight}" rx="10"/>
+
+      <rect x="${p.x}" y="${p.y}"
+        width="${nodeWidth}" height="${nodeHeight}" rx="10"/>
+
       <text x="${p.x+nodeWidth/2}" y="${p.y+25}"
         text-anchor="middle">${esc(short)}</text>
     </g>`;
@@ -2025,19 +2692,25 @@ function renderMap(){
       ${lines}${boxes}
     </svg>`;
 
-  $("mapInfo").textContent=limited?t("mapLimited"):
-    `${number(keys.length)} ${t("artists")} · ${number(visibleEdges.length)} ${t("connections")}`;
+  $("mapInfo").textContent=limited?
+    t("mapLimited"):
+    `${number(keys.length)} ${t("artists")} · `+
+    `${number(visibleEdges.length)} ${t("connections")}`;
 
   const displayedConnections=visibleEdges.slice(0,200);
 
   $("connectionList").innerHTML=displayedConnections.length?
     displayedConnections.map(e=>`
       <div class="history-item">
-        <button class="small-button" data-artist="${esc(nodes.get(e.from).name)}">
+        <button class="small-button"
+          data-artist="${esc(nodes.get(e.from).name)}">
           ${esc(nodes.get(e.from).name)}
         </button>
+
         <span class="muted"> → </span>
-        <button class="small-button" data-artist="${esc(nodes.get(e.to).name)}">
+
+        <button class="small-button"
+          data-artist="${esc(nodes.get(e.to).name)}">
           ${esc(nodes.get(e.to).name)}
         </button>
       </div>`).join(""):
@@ -2047,10 +2720,14 @@ function renderMap(){
 function openArtist(name){
   $("librarySearch").value=name;
   $("libraryFilter").value="all";
+
   libraryLimit=40;
+
   setTab("library");
   window.scrollTo({top:0,behavior:"smooth"});
 }
+
+/* Listening history */
 
 function parseCSV(text){
   text=text.replace(/^\uFEFF/,"");
@@ -2070,17 +2747,21 @@ function parseCSV(text){
       }else{
         quoted=!quoted;
       }
+
     }else if(c===","&&!quoted){
       row.push(cell);
       cell="";
+
     }else if((c==="\n"||c==="\r")&&!quoted){
       if(c==="\r"&&text[i+1]==="\n")i++;
 
       row.push(cell);
+
       if(row.some(v=>v.trim()))rows.push(row);
 
       row=[];
       cell="";
+
     }else{
       cell+=c;
     }
@@ -2090,6 +2771,7 @@ function parseCSV(text){
 
   if(cell||row.length){
     row.push(cell);
+
     if(row.some(v=>v.trim()))rows.push(row);
   }
 
@@ -2105,7 +2787,9 @@ function headerKey(value){
 function getColumn(object,...names){
   for(const name of names){
     const key=headerKey(name);
-    if(object[key]!==undefined&&String(object[key]).trim()!==""){
+
+    if(object[key]!==undefined&&
+      String(object[key]).trim()!==""){
       return String(object[key]).trim();
     }
   }
@@ -2124,6 +2808,7 @@ function parseHistoryDate(value,utc=false){
 
   if(/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}(:\d{2})?$/.test(s)){
     s=s.replace(" ","T");
+
     if(utc)s+="Z";
   }
 
@@ -2135,21 +2820,26 @@ function parseHistoryDate(value,utc=false){
 function parseSpotify(text){
   const json=JSON.parse(text);
 
-  if(!Array.isArray(json))throw new Error("Invalid Spotify JSON");
+  if(!Array.isArray(json)){
+    throw new Error("Invalid Spotify JSON");
+  }
 
   const extended=json.some(r=>
     r&&Object.hasOwn(r,"master_metadata_track_name")
   );
 
   const standard=json.some(r=>
-    r&&Object.hasOwn(r,"trackName")&&Object.hasOwn(r,"artistName")
+    r&&Object.hasOwn(r,"trackName")&&
+    Object.hasOwn(r,"artistName")
   );
 
-  if(!extended&&!standard)throw new Error("Unsupported Spotify format");
+  if(!extended&&!standard){
+    throw new Error("Unsupported Spotify format");
+  }
 
   const mode=extended?"extended":"standard";
-
   const items=[];
+
   let skipped=0;
 
   for(const r of json){
@@ -2158,8 +2848,12 @@ function parseSpotify(text){
       continue;
     }
 
-    const artist=extended?r.master_metadata_album_artist_name:r.artistName;
-    const title=extended?r.master_metadata_track_name:r.trackName;
+    const artist=extended?
+      r.master_metadata_album_artist_name:r.artistName;
+
+    const title=extended?
+      r.master_metadata_track_name:r.trackName;
+
     const ms=Number(extended?r.ms_played:r.msPlayed);
 
     if(!artist||!title||!Number.isFinite(ms)||ms<30000){
@@ -2169,8 +2863,7 @@ function parseSpotify(text){
 
     const item=sanitizeHistory({
       provider:"spotify",
-      artist,
-      title,
+      artist,title,
       album:extended?r.master_metadata_album_album_name:"",
       time:parseHistoryDate(extended?r.ts:r.endTime,true),
       ms,
@@ -2196,22 +2889,34 @@ function parseApple(text){
     headers.includes("dateplayed");
 
   const activity=headers.some(x=>[
-    "playdurationmilliseconds","playdurationms","millisecondsplayed"
+    "playdurationmilliseconds",
+    "playdurationms",
+    "millisecondsplayed"
   ].includes(x));
 
-  if(!daily&&!activity)throw new Error("Unsupported Apple CSV");
+  if(!daily&&!activity){
+    throw new Error("Unsupported Apple CSV");
+  }
 
   const mode=daily?"daily":"activity";
   const items=[];
+
   let skipped=0;
 
   for(const row of rows){
     const object={};
 
-    headers.forEach((key,index)=>object[key]=row[index]??"");
+    headers.forEach((key,index)=>{
+      object[key]=row[index]??"";
+    });
 
-    let artist=getColumn(object,"Artist Name","Artist","Album Artist");
-    let title=getColumn(object,"Song Name","Track Name","Title","Song");
+    let artist=getColumn(
+      object,"Artist Name","Artist","Album Artist"
+    );
+
+    let title=getColumn(
+      object,"Song Name","Track Name","Title","Song"
+    );
 
     const description=getColumn(object,"Track Description");
 
@@ -2230,18 +2935,21 @@ function parseApple(text){
     }
 
     const album=getColumn(object,"Album Name","Album");
+
     let time;
     let ms=null;
     let count=1;
 
     if(daily){
       time=parseHistoryDate(getColumn(object,"Date Played"));
+
       count=Math.floor(Number(getColumn(object,"Play Count")));
 
       if(!Number.isFinite(count)||count<=0){
         skipped++;
         continue;
       }
+
     }else{
       const event=getColumn(object,"Event Type")
         .toUpperCase().replace(/\s+/g,"_");
@@ -2252,7 +2960,9 @@ function parseApple(text){
       }
 
       ms=Number(getColumn(
-        object,"Play Duration Milliseconds","Play Duration MS",
+        object,
+        "Play Duration Milliseconds",
+        "Play Duration MS",
         "Milliseconds Played"
       ));
 
@@ -2262,8 +2972,12 @@ function parseApple(text){
       }
 
       time=parseHistoryDate(getColumn(
-        object,"Event End Timestamp","Event Start Timestamp",
-        "Date Played","Timestamp","Play Date"
+        object,
+        "Event End Timestamp",
+        "Event Start Timestamp",
+        "Date Played",
+        "Timestamp",
+        "Play Date"
       ),true);
     }
 
@@ -2283,6 +2997,7 @@ async function importFiles(files,provider){
   if(busy||!files.length)return;
 
   busy=true;
+
   toast(t("importing"));
 
   const nextHistory=[...state.history];
@@ -2331,17 +3046,29 @@ async function importFiles(files,provider){
     }
 
     const message=state.lang==="ja"?
-      `${number(added)}件の再生記録を取り込みますか？\nスキップ：${number(skipped)}件`:
-      `Import ${number(added)} listening records?\nSkipped: ${number(skipped)}`;
+      `${number(added)}件の再生記録を取り込みますか？\n`+
+      `スキップ：${number(skipped)}件`:
+      `Import ${number(added)} listening records?\n`+
+      `Skipped: ${number(skipped)}`;
 
     if(!confirm(message))return;
 
-    if(commit({...state,history:nextHistory,importModes:modes})){
+    if(commit({
+      ...state,
+      history:nextHistory,
+      importModes:modes
+    })){
       renderAll();
-      toast(`${number(added)} ${t("added")} / ${number(skipped)} ${t("skipped")}`);
+
+      toast(
+        `${number(added)} ${t("added")} / `+
+        `${number(skipped)} ${t("skipped")}`
+      );
     }
+
   }catch{
     alert(t("importError"));
+
   }finally{
     busy=false;
   }
@@ -2354,7 +3081,10 @@ function rankList(items,keyFunction){
     const label=keyFunction(item);
     const key=normalize(label);
 
-    if(!counts.has(key))counts.set(key,{label,count:0});
+    if(!counts.has(key)){
+      counts.set(key,{label,count:0});
+    }
+
     counts.get(key).count+=item.count;
   }
 
@@ -2385,13 +3115,14 @@ function renderHistory(){
   const duration=scoped.reduce((total,e)=>total+(e.ms||0),0);
 
   $("playCount").textContent=number(plays);
+
   $("historyArtists").textContent=number(
     new Set(scoped.map(e=>normalize(e.artist))).size
   );
 
-  $("listenHours").textContent=scoped.length&&
-    scoped.every(e=>e.ms===null)?"—":
-    number(Math.round(duration/360000)/10);
+  $("listenHours").textContent=
+    scoped.length&&scoped.every(e=>e.ms===null)?
+      "—":number(Math.round(duration/360000)/10);
 
   $("topArtistList").innerHTML=rankHtml(
     rankList(scoped,e=>e.artist)
@@ -2402,7 +3133,9 @@ function renderHistory(){
   );
 
   const filtered=scoped.filter(e=>
-    !query||normalize([e.artist,e.title,e.album].join(" ")).includes(query)
+    !query||normalize(
+      [e.artist,e.title,e.album].join(" ")
+    ).includes(query)
   ).sort((a,b)=>b.time.localeCompare(a.time));
 
   $("historyList").innerHTML=filtered.length?
@@ -2410,12 +3143,16 @@ function renderHistory(){
       <div class="history-item">
         <strong>${esc(e.title)}</strong>
         <div class="entry-artist">${esc(e.artist)}</div>
+
         <div class="muted">
           ${esc(e.provider==="apple"?"Apple Music":"Spotify")} ·
           ${esc(formatTime(e.time))}
           ${e.count>1?" · "+esc(playLabel(e.count)):""}
         </div>
-        <div class="links">${searchLinks(e.artist,e.title)}</div>
+
+        <div class="links">
+          ${searchLinks(e.artist,e.title)}
+        </div>
       </div>`).join(""):
     `<div class="empty">${esc(t(query?"noMatches":"empty"))}</div>`;
 
@@ -2426,7 +3163,11 @@ function clearProvider(provider){
   if(!confirm(t("clearConfirm")))return;
 
   const history=state.history.filter(e=>e.provider!==provider);
-  const importModes={...state.importModes,[provider]:""};
+
+  const importModes={
+    ...state.importModes,
+    [provider]:""
+  };
 
   if(commit({...state,history,importModes})){
     renderAll();
@@ -2434,9 +3175,16 @@ function clearProvider(provider){
   }
 }
 
+/* Settings and backups */
+
 function renderSettings(){
-  const apple=state.history.filter(e=>e.provider==="apple").length;
-  const spotify=state.history.filter(e=>e.provider==="spotify").length;
+  const apple=state.history.filter(
+    e=>e.provider==="apple"
+  ).length;
+
+  const spotify=state.history.filter(
+    e=>e.provider==="spotify"
+  ).length;
 
   $("dataInfo").innerHTML=
     `${esc(t("library"))}: ${esc(itemLabel(state.entries.length))}<br>`+
@@ -2483,6 +3231,7 @@ function exportBackup(){
   a.remove();
 
   setTimeout(()=>URL.revokeObjectURL(url),30000);
+
   toast(t("backupCreated"));
 }
 
@@ -2492,7 +3241,9 @@ async function restoreBackup(file){
   try{
     const raw=JSON.parse(await file.text());
 
-    if(raw.app!=="MUSIC OS")throw new Error("Wrong application");
+    if(raw.app!=="MUSIC OS"){
+      throw new Error("Wrong application");
+    }
 
     const next=sanitizeState(raw);
 
@@ -2505,6 +3256,7 @@ async function restoreBackup(file){
       renderAll();
       toast(t("restored"));
     }
+
   }catch{
     alert(t("invalidFile"));
   }
@@ -2520,10 +3272,14 @@ function renderAll(){
   if(activeTab==="settings")renderSettings();
 }
 
+/* Events */
+
 $("languageButton").addEventListener("click",()=>{
   const lang=state.lang==="ja"?"en":"ja";
 
   if(commit({...state,lang})){
+    invalidateSuggestions("artist");
+    invalidateSuggestions("title");
     applyLanguage();
     renderAll();
   }
@@ -2541,7 +3297,13 @@ $("themeButton").addEventListener("click",()=>{
 
 $("nav").addEventListener("click",event=>{
   const button=event.target.closest("[data-tab]");
-  if(button)setTab(button.dataset.tab);
+
+  if(button){
+    invalidateSuggestions("artist");
+    invalidateSuggestions("title");
+
+    setTab(button.dataset.tab);
+  }
 });
 
 $("entryForm").addEventListener("submit",saveEntry);
@@ -2549,9 +3311,12 @@ $("cancelEdit").addEventListener("click",resetForm);
 $("batchButton").addEventListener("click",addBatch);
 
 $("kind").addEventListener("change",()=>{
+  invalidateSuggestions("artist");
   invalidateSuggestions("title");
+
   $("title").value="";
   $("url").value="";
+
   updateKind();
 });
 
@@ -2563,9 +3328,12 @@ for(const field of ["artist","title"]){
     }
 
     $("url").value="";
+
     updateDiscoveryLinks();
 
-    if(!event.isComposing)scheduleSuggestion(field);
+    if(!event.isComposing){
+      scheduleSuggestion(field);
+    }
   });
 
   $(field).addEventListener("compositionend",()=>{
@@ -2573,7 +3341,15 @@ for(const field of ["artist","title"]){
   });
 
   $(field).addEventListener("focus",()=>{
-    if($(field).value.trim())scheduleSuggestion(field);
+    if($(field).value.trim()){
+      scheduleSuggestion(field);
+    }
+  });
+
+  $(field).addEventListener("keydown",event=>{
+    if(event.key==="Escape"){
+      invalidateSuggestions(field);
+    }
   });
 }
 
@@ -2609,7 +3385,9 @@ $("musicMap").addEventListener("keydown",event=>{
 $("openLater").addEventListener("click",()=>{
   $("librarySearch").value="";
   $("libraryFilter").value="later";
+
   libraryLimit=40;
+
   setTab("library");
   window.scrollTo({top:0,behavior:"smooth"});
 });
@@ -2617,10 +3395,13 @@ $("openLater").addEventListener("click",()=>{
 $("mapFilter").addEventListener("change",renderMap);
 
 for(const id of ["librarySearch","libraryFilter","sortBy"]){
-  $(id).addEventListener(id==="librarySearch"?"input":"change",()=>{
-    libraryLimit=40;
-    renderLibrary();
-  });
+  $(id).addEventListener(
+    id==="librarySearch"?"input":"change",
+    ()=>{
+      libraryLimit=40;
+      renderLibrary();
+    }
+  );
 }
 
 $("moreLibrary").addEventListener("click",()=>{
@@ -2653,13 +3434,17 @@ $("importSpotify").addEventListener("click",()=>{
 
 $("appleFile").addEventListener("change",async event=>{
   const files=Array.from(event.target.files||[]);
+
   event.target.value="";
+
   await importFiles(files,"apple");
 });
 
 $("spotifyFile").addEventListener("change",async event=>{
   const files=Array.from(event.target.files||[]);
+
   event.target.value="";
+
   await importFiles(files,"spotify");
 });
 
@@ -2671,12 +3456,19 @@ $("restoreButton").addEventListener("click",()=>{
 
 $("restoreFile").addEventListener("change",async event=>{
   const file=event.target.files?.[0];
+
   event.target.value="";
+
   await restoreBackup(file);
 });
 
-$("clearApple").addEventListener("click",()=>clearProvider("apple"));
-$("clearSpotify").addEventListener("click",()=>clearProvider("spotify"));
+$("clearApple").addEventListener("click",()=>{
+  clearProvider("apple");
+});
+
+$("clearSpotify").addEventListener("click",()=>{
+  clearProvider("spotify");
+});
 
 resetForm();
 applyLanguage();
@@ -2684,7 +3476,9 @@ applyTheme();
 setTab("discover");
 renderAll();
 
-if(storageBlocked)setTimeout(()=>alert(t("loadError")),100);
+if(storageBlocked){
+  setTimeout(()=>alert(t("loadError")),100);
+}
 
 </script>
 </body>
